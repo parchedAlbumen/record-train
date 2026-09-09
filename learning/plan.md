@@ -59,7 +59,7 @@
 
 - [x] Add an error state for when the fetch fails, and display it
 
-- [ ] Commit the frontend fetch work
+- [x] Commit the frontend fetch work
 
 ### 4. Remembering things \[ \] not started
 
