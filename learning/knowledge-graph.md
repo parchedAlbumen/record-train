@@ -42,11 +42,11 @@
 
 ## secrets-and-dotenv
 
-- status: introduced
+- status: practicing
 - depends-on: gitignore
 - introduced: 2026-08-20
-- last-reviewed: 2026-08-20
-- evidence: Correctly stated that only the .env value changes between local and deployed, and that no code changes.
+- last-reviewed: 2026-12-17
+- evidence: Correctly stated that only the .env value changes between local and deployed, and that no code changes. 2026-12-17: asked why the connection string shouldn't live in `main.py`, answered unprompted that anyone who can see the repo could use it to connect and fill the database with garbage (the security half; the local-vs-hosted half was supplied). Created `backend/.env` themselves with a `DATABASE_URL=...` line.
 
 ## overfetching-and-endpoint-design
 
@@ -61,32 +61,32 @@
 - status: practicing
 - depends-on: none
 - introduced: 2026-08-21
-- last-reviewed: 2026-09-01
-- evidence: Correctly predicted `git status` would show everything as untracked right after `git init`; correctly reasoned that deleting `.git/` would leave working files untouched. 2026-09-01: correctly reasoned that an uncommitted-but-committed-locally change is lost forever if the machine dies before a push.
+- last-reviewed: 2026-12-17
+- evidence: Correctly predicted `git status` would show everything as untracked right after `git init`; correctly reasoned that deleting `.git/` would leave working files untouched. 2026-09-01: correctly reasoned that an uncommitted-but-committed-locally change is lost forever if the machine dies before a push. 2026-09-09: on review, correctly reasoned unprompted (no nudge needed this time) that an unstaged, uncommitted change would be lost entirely if the machine died, since no other copy exists anywhere. 2026-12-17: after 3 months without git, asked for help reading `git status` and first read "modified" files as "updating to my repo"; after the walkthrough, correctly concluded that `git add .` → push would carry exactly the 4 modified files and not the ignored `.env`.
 
 ## commits
 
 - status: practicing
 - depends-on: git-basics
 - introduced: 2026-08-21
-- last-reviewed: 2026-09-04
-- evidence: Ran `git add .` and `git commit` themselves, correctly predicted the commit confirmation output, and distinguished staged-but-uncommitted from committed. 2026-08-27: after 6 days, recalled unprompted that a commit only saves locally, and predicted "ahead by 1 commit" correctly. 2026-09-04: on review, first guessed an unpushed commit would be recoverable if the machine died; after working through the "no other copy exists" reasoning, correctly restated that a commit living only in local `.git/` is unrecoverable if that machine is destroyed before a push. Downgraded from understood — needs another clean pass before it's solid again.
+- last-reviewed: 2026-09-09
+- evidence: Ran `git add .` and `git commit` themselves, correctly predicted the commit confirmation output, and distinguished staged-but-uncommitted from committed. 2026-08-27: after 6 days, recalled unprompted that a commit only saves locally, and predicted "ahead by 1 commit" correctly. 2026-09-04: on review, first guessed an unpushed commit would be recoverable if the machine died; after working through the "no other copy exists" reasoning, correctly restated that a commit living only in local `.git/` is unrecoverable if that machine is destroyed before a push. Downgraded from understood — needs another clean pass before it's solid again. 2026-09-09: staged and committed real work themselves; needed several nudges to actually read `git diff` output rather than skim it, and initially conflated "committed" with "pushed" (used the word "pushing" in a commit message for a step that was actually just a commit). Staying at practicing — the mechanics are there but the vocabulary boundary between commit and push is still soft.
 
 ## github
 
 - status: understood
 - depends-on: git-basics
 - introduced: 2026-08-21
-- last-reviewed: 2026-08-27
-- evidence: Correctly predicted push would send nothing without a commit first; connected `--set-upstream` to "link local branch to remote branch" after a nudge, and confirmed the single push command both pushed and set the link. 2026-08-27: named push (not commit) as the step that reaches GitHub, and predicted "up to date with origin/main" after pushing.
+- last-reviewed: 2026-09-09
+- evidence: Correctly predicted push would send nothing without a commit first; connected `--set-upstream` to "link local branch to remote branch" after a nudge, and confirmed the single push command both pushed and set the link. 2026-08-27: named push (not commit) as the step that reaches GitHub, and predicted "up to date with origin/main" after pushing. 2026-09-09: ran `git push` themselves without a prediction being given first (jumped ahead), but correctly read the follow-up `git status` and confirmed "up to date with origin/main" meant the work was now safe off the local machine.
 
 ## gitignore
 
 - status: practicing
 - depends-on: git-basics
 - introduced: 2026-08-21
-- last-reviewed: 2026-09-01
-- evidence: Read `git status` output correctly to identify `.claude/settings.local.json` as excluded; after a nudge, reasoned that it's excluded for being machine-specific, not just private. 2026-09-01: correctly reasoned that a future `.env` file would not be auto-ignored by the current patterns and would need to be added explicitly.
+- last-reviewed: 2026-12-17
+- evidence: Read `git status` output correctly to identify `.claude/settings.local.json` as excluded; after a nudge, reasoned that it's excluded for being machine-specific, not just private. 2026-09-01: correctly reasoned that a future `.env` file would not be auto-ignored by the current patterns and would need to be added explicitly. 2026-12-17: wrote the `.env` rule into `.gitignore` themselves (asked why a rule can exist before the file — taught that patterns are name rules, not a file list — and whether to write `backend/.env` or `.env` — taught that a slash-free pattern matches in any folder). Proposed checking with `git add .` + `git status`; refined to `git status` alone. Predicted `.env` would not appear — confirmed; also shown `git check-ignore -v`. Check: said a rule won't protect an already-committed `.env` and "we have to rm that" — correct core; refined to `git rm --cached` (untrack without deleting) plus the fact that old commits still hold it.
 
 ## node-and-npm
 
@@ -290,43 +290,75 @@
 
 ## postgres-setup
 
-- status: seed
+- status: practicing
 - depends-on: why-postgres
-- introduced: —
-- last-reviewed: —
-- evidence: —
+- introduced: 2026-09-09
+- last-reviewed: 2026-12-17
+- evidence: Correctly predicted `createdb` would be silent on success and that `psql -l` was the way to verify; read the database list themselves and correctly identified pre-existing template databases as unrelated leftovers, distinct from the fresh one just created. 2026-09-27: on review after 18 days, correctly recalled the project's database name (`training_board`) and confirmed it themselves with `psql -l` before this lesson's task began. 2026-12-17: after 7 weeks away, predicted the `runs` table would be empty ("probably none?"); saw their 4 October rows still there — persistence made concrete.
 
 ## psql
 
-- status: seed
+- status: practicing
 - depends-on: postgres-setup
-- introduced: —
-- last-reviewed: —
-- evidence: —
+- introduced: 2026-09-09
+- last-reviewed: 2026-12-17
+- evidence: Ran `psql -l` themselves to check for a running server and again to verify the new database existed; correctly predicted it would list the machine's databases. 2026-09-27: on review, recalled and ran `psql -l` unprompted to confirm the database name; connected with `psql training_board` and correctly predicted the `training_board=#` prompt change; discovered `psql`'s multi-line continuation prompt (`-#`/`(#`) behavior for readability. 2026-10-28: after a month away, said they remembered none of the `psql` commands; reconnected with `psql training_board` and correctly read the `training_board=#` prompt as "I'm talking to the database"; ran `\d` and `\d runs` themselves; forgot the `;` once (statement silently waited), and learned Ctrl+C to discard a half-typed statement. 2026-12-17: after 7 weeks, again recalled no `psql` commands; was given `psql training_board` and correctly read `training_board=#` as connected to that database; ran `\d` (didn't know what to expect; walked through its Schema/Name/Type/Owner columns) and `\d runs` themselves. Asked how SQL differs from Postgres — taught language vs program vs client. Staying at practicing: reads output well, but the commands are not yet recalled.
 
 ## tables-and-schemas
 
-- status: seed
+- status: practicing
 - depends-on: postgres-setup
-- introduced: —
-- last-reviewed: —
-- evidence: —
+- introduced: 2026-09-27
+- last-reviewed: 2026-12-17
+- evidence: Connected with `psql training_board`, correctly predicted the `training_board=#` prompt shape confirmed connection. Correctly reasoned distance/duration needed a number type (not text) so filtering/comparison works numerically rather than character-by-character, and picked `NUMERIC` over `REAL` after being shown the exact-vs-imprecise tradeoff. Wrote and ran the full `CREATE TABLE runs (...)` statement themselves, correctly predicted the `CREATE TABLE` confirmation output. Read `\d runs` output and correctly reasoned that a nullable column (`distance_km`) would accept an insert with that value omitted. 2026-10-28: on review after a month, could not recall the columns; reasoned them back from what a run is (id, date, distance, duration) and confirmed with `\d runs`. Asked unprompted about `runs_id_seq` in `\d` output. Break-it: correctly predicted `'5km'` into a `numeric` column would be rejected, then predicted `'5'` (quoted) would still work via conversion — confirmed; the type guards the content, not the quoting. Staying at practicing. 2026-12-17: predicted `distance_km` was "probably just a number or integer"; read `numeric` from `\d runs` and asked how it relates to integer/double — retaught exact (`numeric`) vs whole (`integer`) vs approximate (`real`/`double precision`).
+
+## primary-keys
+
+- status: practicing
+- depends-on: tables-and-schemas
+- introduced: 2026-09-27
+- last-reviewed: 2026-10-28
+- evidence: After `SERIAL PRIMARY KEY` was explained, correctly predicted that deleting row 2 of (1,2,3) and inserting a new row would yield ids 1,3,4 — no backfill, no reuse. 2026-10-28: reasoned from the name that `runs_id_seq` hands out ids to new rows (said "append"; refined to "next unused number"); predicted the first row's id as "0 or 1", then committed to 1 for the read-back — correct; predicted 2 and 3 for a two-row insert — correct.
 
 ## sql-select
 
-- status: seed
+- status: practicing
 - depends-on: tables-and-schemas
-- introduced: —
-- last-reviewed: —
-- evidence: —
+- introduced: 2026-10-28
+- last-reviewed: 2026-12-17
+- evidence: Ran `SELECT * FROM runs;` themselves; correctly predicted one row with id 1, and later read back ids 2 and 3 matching their prediction. Only `SELECT *` so far — no `WHERE`/`ORDER BY` yet. 2026-12-17: ran `SELECT * FROM runs;` themselves after the break and read the rows back; read the new ids (6, 7) correctly after inserting.
 
 ## sql-insert
 
-- status: seed
+- status: practicing
 - depends-on: tables-and-schemas
-- introduced: —
-- last-reviewed: —
-- evidence: —
+- introduced: 2026-10-28
+- last-reviewed: 2026-12-17
+- evidence: First attempt omitted both the column list and the `VALUES` parentheses (had read the column list as a placeholder); after comparing against the template, explained in own words that the column list tells Postgres which value goes in which column. Then wrote a working single-row insert and a two-row `VALUES (...), (...)` insert; correctly read `INSERT 0 2` as two rows inserted (the 0 is a legacy field). 2026-12-17: after the break, didn't recall where the 4 existing rows came from or how to insert multiple rows; asked if one statement on two lines must be run "at once" (taught: `;` ends a statement). Asked unprompted for a "today" keyword (taught `CURRENT_DATE`, unquoted) and wrote a single-row insert with it; asked what `INSERT 0 1` meant; then wrote a working two-row insert from the template. Skipped the id predictions both times.
+
+## sql-quoting
+
+- status: introduced
+- depends-on: sql-insert
+- introduced: 2026-10-28
+- last-reviewed: 2026-10-28
+- evidence: Guessed double quotes would fix a syntax error; was taught single quotes = values, double quotes = names (columns/tables). Used single-quoted dates correctly afterward. No independent check yet.
+
+## sql-where
+
+- status: practicing
+- depends-on: sql-select
+- introduced: 2026-12-17
+- last-reviewed: 2026-12-17
+- evidence: Asked how to "grab one specifically"; after `WHERE id = 6` was shown, wrote their own query for runs over 5 km and correctly predicted 0 rows by reading the data first (all rows were ≤ 5). Untested: the `>` vs `>=` boundary.
+
+## sql-vs-postgres
+
+- status: introduced
+- depends-on: psql
+- introduced: 2026-12-17
+- last-reviewed: 2026-12-17
+- evidence: Asked unprompted whether `INSERT INTO` was "Postgres or SQL". Taught: SQL = language, Postgres = the program that runs it, `psql` = the client window, backslash commands = `psql`-only. No check yet.
 
 ## parameterized-queries
 
@@ -346,19 +378,19 @@
 
 ## database-connections
 
-- status: seed
+- status: introduced
 - depends-on: postgres-setup, secrets-and-dotenv
-- introduced: —
-- last-reviewed: —
-- evidence: —
+- introduced: 2026-12-17
+- last-reviewed: 2026-12-17
+- evidence: Asked where the connection-string format comes from ("I don't want to do this blindly") — pointed to the PostgreSQL docs' Connection URIs section and walked through user/host/port/database. Looked it up themselves and noticed the docs' shape includes a password; taught it lives inside `userspec` and why local Postgres doesn't need one. Predicted `psql postgresql://kelp@localhost:5432/training_board` would connect just like `psql training_board` — confirmed. Python hasn't used the string yet.
 
 ## env-and-environment-variables
 
-- status: seed
+- status: introduced
 - depends-on: secrets-and-dotenv
-- introduced: —
-- last-reviewed: —
-- evidence: —
+- introduced: 2026-12-17
+- last-reviewed: 2026-12-17
+- evidence: Taught the `.env` line format (`NAME=value`, no spaces around `=`, no quotes) and the `DATABASE_URL` naming convention; wrote the line correctly in `backend/.env`. Reading it from Python comes next task.
 
 ## what-is-an-api
 

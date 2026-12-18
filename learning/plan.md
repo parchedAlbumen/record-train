@@ -29,7 +29,7 @@
 
 - [x] Commit and push the frontend scaffold
 
-### 2. A backend that answers \[ \] not started
+### 2. A backend that answers \[x\] done
 
 **Deliverable:** a FastAPI server running locally, with an endpoint that can be hit from its auto-generated docs page and returns fake run data. **Concepts:** http-requests-and-responses, endpoints-and-routes, json, virtual-environments, fastapi-basics, auto-docs-page
 
@@ -45,7 +45,7 @@
 
 - [x] Commit the backend
 
-### 3. The two halves talk \[ \] not started
+### 3. The two halves talk \[x\] done
 
 **Deliverable:** the React page displaying that fake run data, fetched live from the backend. **Concepts:** fetch, async-await, cors, react-state, useeffect, loading-and-error-states
 
@@ -61,9 +61,23 @@
 
 - [x] Commit the frontend fetch work
 
-### 4. Remembering things \[ \] not started
+### 4. Remembering things \[ \] in progress
 
 **Deliverable:** runs and lifting sets stored in Postgres locally, surviving restarts, visible in the page. **Concepts:** postgres-setup, psql, tables-and-schemas, sql-select, sql-insert, parameterized-queries, database-connections, env-and-environment-variables
+
+- [x] Confirm your local Postgres server is running, and create a database for the project
+
+- [x] Connect with `psql` and create a `runs` table
+
+- [x] Insert a few sample rows with SQL, then query them back with `SELECT`
+
+- [x] Store the database connection info in a `.env` file (and gitignore it)
+
+- [ ] Connect FastAPI to Postgres, and rewrite `/runs` to query the real table with a parameterized query
+
+- [ ] Create a `lifting_sets` table and confirm data survives a restart
+
+- [ ] Commit the database work
 
 ### 5. Strava \[ \] not started
 
