@@ -1,5 +1,16 @@
+import os
+
+import psycopg
+from psycopg.rows import dict_row
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
+# loads the .env stuff so that I can grab them using os.environ
+load_dotenv()
+
+# Read the connection string from the environment (from .env locally, from the host's settings when deployed)
+DATABASE_URL = os.environ["DATABASE_URL"]
 
 app = FastAPI()
 
@@ -18,7 +29,8 @@ def read_root():
 
 @app.get("/runs")
 def list_runs():
-    return [
-        {"id": 1, "date": "2026-08-25", "distance_km": 5.0, "duration_min": 27.5},
-        {"id": 2, "date": "2026-08-26", "distance_km": 6.0, "duration_min": 30}
-    ]
+    # Open a connection; it closes by itself when the "with" block ends
+    with psycopg.connect(DATABASE_URL, row_factory=dict_row) as conn:
+        # Send the SQL to Postgres and collect every row it returns
+        rows = conn.execute("SELECT * FROM runs").fetchall()
+    return rows
