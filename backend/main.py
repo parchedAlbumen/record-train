@@ -28,9 +28,15 @@ def read_root():
     return {"message": "hello everyone!"}
 
 @app.get("/runs")
-def list_runs():
+def list_runs(min_km: float = 0):
+    # min_km comes from the URL, e.g. /runs?min_km=5 — no ?min_km means 0 (every run)
     # Open a connection; it closes by itself when the "with" block ends
     with psycopg.connect(DATABASE_URL, row_factory=dict_row) as conn:
-        # Send the SQL to Postgres and collect every row it returns
-        rows = conn.execute("SELECT * FROM runs").fetchall()
+        # Send the SQL and the values SEPARATELY — %s marks where a value goes
+        rows = conn.execute(
+            # the SQL, with a hole (%s) where the value goes
+            "SELECT * FROM runs WHERE distance_km >= %s",
+            # what fills the hole — one-item tuple, so the comma is required
+            (min_km,)
+        ).fetchall()
     return rows
