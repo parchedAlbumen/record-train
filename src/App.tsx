@@ -10,7 +10,6 @@ type Run = {
 
 function App() {
   const [runs, setRuns] = useState<Run[]>([])
-  const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null) //we want to display that error existed, instead of handling it silently
   const [longOnly, setLongOnly] = useState(false)
   useEffect(() => {
