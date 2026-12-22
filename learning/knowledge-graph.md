@@ -583,7 +583,7 @@
 - depends-on: commits
 - introduced: —
 - last-reviewed: —
-- evidence: — (parked 2026-08-27 at the learner's request; comes due in section 5, done on a `strava` branch)
+- evidence: — (parked 2026-08-27 at the learner's request; comes due in section 5, on that section's feature branch)
 
 ## pull-requests
 
@@ -591,7 +591,7 @@
 - depends-on: git-branches, github
 - introduced: —
 - last-reviewed: —
-- evidence: — (parked 2026-08-27; comes due in section 5 when the `strava` branch merges back)
+- evidence: — (parked 2026-08-27; comes due in section 5 when its feature branch merges back)
 
 ## reviewing-a-diff
 
@@ -672,3 +672,27 @@
 - introduced: —
 - last-reviewed: —
 - evidence: — (`pg_dump` mentioned 2026-12-22; comes due once real lifting sets are being logged)
+
+## sql-update-and-delete
+
+- status: seed
+- depends-on: sql-where, primary-keys
+- introduced: —
+- last-reviewed: —
+- evidence: —
+
+## sql-aggregates
+
+- status: seed
+- depends-on: sql-select
+- introduced: —
+- last-reviewed: —
+- evidence: —
+
+## login-and-sessions
+
+- status: seed
+- depends-on: http-requests-and-responses, secrets-and-dotenv
+- introduced: —
+- last-reviewed: —
+- evidence: —

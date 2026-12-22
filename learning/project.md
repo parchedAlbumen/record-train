@@ -1,5 +1,10 @@
 # Project: Training Board
 
+> **Changed 2026-12-22:** lifting comes first now. I barely run anymore but lift about 3 times a
+> week, so the app is a lifting tracker and Strava is an optional last section. Editing sets,
+> deleting sets and personal records moved into the plan. Everything below is the original
+> August scope; `plan.md` has the current one.
+
 ## About me
 - 2nd-year CS student with a full-time job alongside studies; Saturdays are the
   busiest and most stressful workday.

@@ -9,7 +9,8 @@
 - **Database access: raw SQL with parameterized queries, plus** `psql` **in the terminal** — chosen over SQLAlchemy deliberately, because learning SQL is the point and an ORM would hide it. Parameterized queries (never string concatenation) are the standing habit that prevents SQL injection.
 - **Charting: Recharts** — React-native charting, most beginner-friendly in this ecosystem. Low-stakes and swappable.
 - **Hosting: shape locked, providers chosen during section 8** — three homes: a static frontend, a running backend, a hosted database. Providers are deferred because free-tier terms change; the learner will read the limits themselves rather than trust a stale recommendation.
-- **Chart data: reuse the existing runs endpoint to start** — split into a dedicated chart endpoint only if the 5km filtering pushes back. A decision to make from evidence rather than up front.
+- **Focus: lifting first (changed 2026-12-22)** — the app is now a lifting tracker, and Strava is an optional last section. Accepted cost: OAuth and calling an outside API are only learned if that section gets built.
+- **Chart data: reuse the existing sets endpoint to start** — split into a dedicated chart endpoint only if that gets awkward. A decision to make from evidence rather than up front.
 
 ## Sections
 
@@ -93,15 +94,15 @@
 
 - [ ] Commit the database work
 
-### 5. Strava \[ \] not started
+### 5. Log your sets from the page \[ \] not started
 
-**Deliverable:** click "Connect Strava," approve it, and real runs appear in the list. **Concepts:** what-is-an-api, api-keys-and-secrets, oauth-flow, access-and-refresh-tokens, calling-an-external-api, storing-tokens-safely, syncing-and-deduplication, git-branches, pull-requests
+**Deliverable:** add, fix and delete a lifting set from the page, without typing any SQL. **Concepts:** react-forms, post-requests, input-validation, sql-update-and-delete, git-branches, pull-requests
 
-_Workflow note: this section runs on a `strava` feature branch off `main`, pushed to GitHub, and merged back with a pull request — the biggest, most breakable part of the project is the right place to learn branching for real._
+_Workflow note: this section runs on its own feature branch off `main`, pushed to GitHub, and merged back with a pull request. (Moved here from the Strava section on 2026-12-22.)_
 
-### 6. The features you came for \[ \] not started
+### 6. See your progress \[ \] not started
 
-**Deliverable:** the pace chart drawn from real runs, and a working form for logging lifting sets. **Concepts:** recharts, filtering-data, react-forms, post-requests, input-validation, computing-derived-values
+**Deliverable:** pick an exercise and see a chart of its weight over time, your personal record, and what you lifted last time. **Concepts:** recharts, filtering-data, sql-aggregates, computing-derived-values
 
 _Parked (optional, added 2026-09-02): add in-memory response caching to the chart endpoint — a dict of `key → (result, timestamp)` with a TTL check. Learn the expiry-and-invalidation logic; Redis is deferred until there's more than one backend process to share the cache._
 
@@ -113,9 +114,15 @@ _How this section works (added 2026-12-22): HTML and CSS are not a learning goal
 
 ### 8. Live on the internet \[ \] not started
 
-**Deliverable:** the URL open on a phone at the gym, laptop closed. **Concepts:** hosted-postgres, deploying-a-backend, deploying-a-static-frontend, production-environment-variables, production-vs-development-config, reading-free-tier-limits
+**Deliverable:** the URL open on a phone at the gym, laptop closed, where only you can log in and change your data. **Concepts:** login-and-sessions, hosted-postgres, deploying-a-backend, deploying-a-static-frontend, production-environment-variables, production-vs-development-config, reading-free-tier-limits
 
 _Parked (optional, added 2026-09-02): add a basic in-memory rate limiter to the backend's own endpoints — a dict of `client → (tokens_left, last_refill)` implementing the token-bucket algorithm. Learn the refill math; the distributed (Redis) version waits until there's a real multi-server reason for it._
+
+### 9. Optional: Strava \[ \] not started
+
+**Deliverable:** click "Connect Strava," approve it, and real runs appear in the list. **Concepts:** what-is-an-api, api-keys-and-secrets, oauth-flow, access-and-refresh-tokens, calling-an-external-api, storing-tokens-safely, syncing-and-deduplication
+
+_Moved to the end and made optional on 2026-12-22: running has mostly stopped, lifting happens about 3 times a week. Pick this up if running starts again._
 
 ## Every section ends with a cleanup
 
@@ -123,4 +130,4 @@ _Added 2026-12-22: the last task before each section's final commit is a short r
 
 ## Shape of the journey
 
-Sections 1–3 produce a working shell quickly. 4–5 are the substantial ones. 6 is the payoff the project was chosen for. 7 makes it look good. 8 is the part the old Discord bot never had.
+Sections 1–3 produce a working shell quickly. 4 and 5 make it usable: sets are stored, then logged from the page. 6 is the payoff: seeing progress. 7 makes it look good. 8 is the part the old Discord bot never had. 9 is a bonus.
