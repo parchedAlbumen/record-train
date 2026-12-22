@@ -8,7 +8,7 @@
 - **Database: PostgreSQL** — the boring industry default, deepest docs, free hosted tiers. Rejected SQLite because hosting platforms can wipe files on redeploy and deployment is in the MVP. Runs locally during the build, hosted after deployment.
 - **Database access: raw SQL with parameterized queries, plus** `psql` **in the terminal** — chosen over SQLAlchemy deliberately, because learning SQL is the point and an ORM would hide it. Parameterized queries (never string concatenation) are the standing habit that prevents SQL injection.
 - **Charting: Recharts** — React-native charting, most beginner-friendly in this ecosystem. Low-stakes and swappable.
-- **Hosting: shape locked, providers chosen during section 7** — three homes: a static frontend, a running backend, a hosted database. Providers are deferred because free-tier terms change; the learner will read the limits themselves rather than trust a stale recommendation.
+- **Hosting: shape locked, providers chosen during section 8** — three homes: a static frontend, a running backend, a hosted database. Providers are deferred because free-tier terms change; the learner will read the limits themselves rather than trust a stale recommendation.
 - **Chart data: reuse the existing runs endpoint to start** — split into a dedicated chart endpoint only if the 5km filtering pushes back. A decision to make from evidence rather than up front.
 
 ## Sections
@@ -73,9 +73,19 @@
 
 - [x] Store the database connection info in a `.env` file (and gitignore it)
 
-- [ ] Connect FastAPI to Postgres, and rewrite `/runs` to query the real table with a parameterized query
+- [x] Connect FastAPI to Postgres, and rewrite `/runs` to query the real table with a parameterized query
 
-- [ ] Create a `lifting_sets` table and confirm data survives a restart
+  _Done 2026-12-18: `/runs?min_km=5` filters with `distance_km >= %s` and `(min_km,)`._
+
+- [x] React refresher: walk through `src/App.tsx`, and add a button that filters the list using `?min_km=`
+
+  _Done 2026-12-21. Vite template markup, styles and images cleared out the same day. Small leftover: use or remove the unused `loading` state (it makes `npm run build` fail). When `lifting_sets` gets a text column, go over `%s` again; it is still shaky._
+
+- [x] Create a `lifting_sets` table and confirm data survives a restart
+
+  _Done 2026-12-22: columns are `id`, `date`, `exercise`, `weight_lbs`, `reps`, one row per set. The table exists only in local Postgres; no file in the repo records its CREATE TABLE. Sets are not shown on the page yet, though the section deliverable asks for it._
+
+- [ ] Cleanup: remove stale comments, use or remove `loading`, clear `error` after a successful load, and save the `CREATE TABLE` statements in the repo
 
 - [ ] Commit the database work
 
@@ -91,12 +101,22 @@ _Workflow note: this section runs on a `strava` feature branch off `main`, pushe
 
 _Parked (optional, added 2026-09-02): add in-memory response caching to the chart endpoint — a dict of `key → (result, timestamp)` with a TTL check. Learn the expiry-and-invalidation logic; Redis is deferred until there's more than one backend process to share the cache._
 
-### 7. Live on the internet \[ \] not started
+### 7. Make it look good \[ \] not started
+
+**Deliverable:** a page that no longer looks bland, on a laptop and on a phone, that the learner can walk someone through. **Concepts:** page-layout, css-variables, responsive-design
+
+_How this section works (added 2026-12-22): HTML and CSS are not a learning goal here. The learner picks the look, the agent writes the styling, and a short walkthrough of what was written follows, so nothing goes in blindly._
+
+### 8. Live on the internet \[ \] not started
 
 **Deliverable:** the URL open on a phone at the gym, laptop closed. **Concepts:** hosted-postgres, deploying-a-backend, deploying-a-static-frontend, production-environment-variables, production-vs-development-config, reading-free-tier-limits
 
 _Parked (optional, added 2026-09-02): add a basic in-memory rate limiter to the backend's own endpoints — a dict of `client → (tokens_left, last_refill)` implementing the token-bucket algorithm. Learn the refill math; the distributed (Redis) version waits until there's a real multi-server reason for it._
 
+## Every section ends with a cleanup
+
+_Added 2026-12-22: the last task before each section's final commit is a short review of the code written in it, the way a teammate would do it. Find real problems, fix them, and name the habit that prevents each one. This is where best practices are learned; automated tests join in a later cleanup._
+
 ## Shape of the journey
 
-Sections 1–3 produce a working shell quickly. 4–5 are the substantial ones. 6 is the payoff the project was chosen for. 7 is the part the old Discord bot never had.
+Sections 1–3 produce a working shell quickly. 4–5 are the substantial ones. 6 is the payoff the project was chosen for. 7 makes it look good. 8 is the part the old Discord bot never had.

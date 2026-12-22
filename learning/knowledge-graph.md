@@ -157,8 +157,8 @@
 - status: practicing
 - depends-on: none
 - introduced: 2026-08-27
-- last-reviewed: 2026-08-27
-- evidence: On a real uvicorn traceback, located `main.py:10` as the failing line among the library frames and tied the `NameError` message to the renamed variable.
+- last-reviewed: 2026-12-18
+- evidence: On a real uvicorn traceback, located `main.py:10` as the failing line among the library frames and tied the `NameError` message to the renamed variable. 2026-12-18: started uvicorn as `main::app`; when told nothing was listening on 8000, read their terminal and fixed it to `main:app` themselves. Read the last line of a psycopg `TypeError` traceback when asked; learned a browser "Internal Server Error" means look at the server terminal.
 
 ## endpoints-and-routes
 
@@ -181,16 +181,16 @@
 - status: practicing
 - depends-on: none
 - introduced: 2026-08-27
-- last-reviewed: 2026-08-27
-- evidence: Built and activated a venv in `backend/`; recognised the `(.venv)` prompt prefix as the "it worked" signal; on a fresh-clone prediction, said each machine must recreate its own `.venv` and reinstall from the requirements list, and named `requirements.txt` before it existed. 2026-08-27: predicted `pip install` lands packages inside `.venv`; reasoned `requirements.txt` would have more than 2 lines because FastAPI's dependencies come too; described the clone-side step as reinstalling from that file.
+- last-reviewed: 2026-12-17
+- evidence: Built and activated a venv in `backend/`; recognised the `(.venv)` prompt prefix as the "it worked" signal; on a fresh-clone prediction, said each machine must recreate its own `.venv` and reinstall from the requirements list, and named `requirements.txt` before it existed. 2026-08-27: predicted `pip install` lands packages inside `.venv`; reasoned `requirements.txt` would have more than 2 lines because FastAPI's dependencies come too; described the clone-side step as reinstalling from that file. 2026-12-17 (review after ~4 months): didn't follow the first review question (it assumed too much); after a plain refresher, explained in own words that activating keeps installs isolated to this project, and ran `source .venv/bin/activate` themselves (saw `(.venv)`). Installed `psycopg[binary]` + `python-dotenv`; asked what `[binary]` means (taught pip extras). Predicted 2 new `requirements.txt` lines from `pip freeze`, got 3 — learned the extra pulls in a separate `psycopg-binary` package. Said a server installing from a stale `requirements.txt` would fail for missing requirements — correct.
 
 ## fastapi-basics
 
 - status: practicing
 - depends-on: virtual-environments, endpoints-and-routes
 - introduced: 2026-08-27
-- last-reviewed: 2026-08-27
-- evidence: Filled in the handler's return value, started the server with `uvicorn main:app --reload`, predicted the JSON page correctly, and predicted/diagnosed the crash when `app` was renamed.
+- last-reviewed: 2026-12-17
+- evidence: Filled in the handler's return value, started the server with `uvicorn main:app --reload`, predicted the JSON page correctly, and predicted/diagnosed the crash when `app` was renamed. 2026-12-17: asked where the uvicorn code lives and for a line-by-line re-explanation of `main.py`; correctly predicted that renaming `app` to `server` while running `uvicorn main:app` would stop it running. Restated FastAPI as "creates an empty server and we handle the routes" — right once "connections" was refined to routes (uvicorn owns connections). Knew the term "ephemeral port"; taught 8000 is uvicorn's default fixed server port.
 
 ## auto-docs-page
 
@@ -205,8 +205,8 @@
 - status: practicing
 - depends-on: http-requests-and-responses, react-components
 - introduced: 2026-09-02
-- last-reviewed: 2026-09-02
-- evidence: Wrote the `fetch(...)` call and both `await` lines themselves inside an async helper in `useEffect`; predicted a `runs` request at status 200 returning the array and confirmed it in the browser Network tab.
+- last-reviewed: 2026-12-17
+- evidence: Wrote the `fetch(...)` call and both `await` lines themselves inside an async helper in `useEffect`; predicted a `runs` request at status 200 returning the array and confirmed it in the browser Network tab. 2026-12-17: recalled the chain fetch → `response.json()` → `setRuns` when asked why the page showed real runs, but said afterwards they were "just guessing" and don't feel they understand `App.tsx`. Asked for a React refresher next session.
 
 ## async-await
 
@@ -229,16 +229,16 @@
 - status: practicing
 - depends-on: react-components
 - introduced: 2026-09-01
-- last-reviewed: 2026-09-02
-- evidence: Set `runs` to `[]` correctly on first try. Initially answered `loading`'s starting value backwards (reasoning "hasn't started = false"); after working through the "do we have data yet" vs "are we still waiting" distinction across several exchanges, correctly reasoned to `true` and named the underlying trap (answering an adjacent question, not the one the variable name asks) in their own words. 2026-09-02: distinguished the updater-function form `setCount((c) => c + 1)` (new value built from old) from the plain-value form `setRuns(data)` (value replaced wholesale) and picked the plain form correctly for the fetch.
+- last-reviewed: 2026-12-21
+- evidence: Set `runs` to `[]` correctly on first try. Initially answered `loading`'s starting value backwards (reasoning "hasn't started = false"); after working through the "do we have data yet" vs "are we still waiting" distinction across several exchanges, correctly reasoned to `true` and named the underlying trap (answering an adjacent question, not the one the variable name asks) in their own words. 2026-09-02: distinguished the updater-function form `setCount((c) => c + 1)` (new value built from old) from the plain-value form `setRuns(data)` (value replaced wholesale) and picked the plain form correctly for the fetch. 2026-12-17: named `setRuns` as where the data goes, but self-reported guessing (see fetch). Needs a real retrieval pass in the React refresher. 2026-12-21: guessed correctly, before being told, that `setRuns(data)` updates the state and makes the page update by returning an updated App. Proposed a boolean state starting at `false` for the 5 km filter. First wrote `useState(Boolean)`, then fixed it to `useState(false)` after a hint.
 
 ## useeffect
 
 - status: practicing
 - depends-on: react-state
 - introduced: 2026-09-02
-- last-reviewed: 2026-09-04
-- evidence: Predicted correctly that omitting the dependency array makes the effect run on every render, and reasoned it would loop given a `setRuns` inside; predicted the effect runs once on load and not when the count button is clicked; explained that `useEffect` sits above `return` because JSX is markup and hooks belong in the component's setup. 2026-09-04: after exploring why the fetch helper can't be passed to `useEffect` directly as an `async` function, correctly restated in own words that `useEffect`'s return slot must be `undefined` or a plain cleanup function, and that `async` functions always return a `Promise` instead, which is the actual source of the restriction (not a general ban on async arrow functions). Also reasoned correctly that moving the helper outside the component entirely would break its access to `setRuns` via closure (asked but not yet confirmed by them running it).
+- last-reviewed: 2026-12-21
+- evidence: Predicted correctly that omitting the dependency array makes the effect run on every render, and reasoned it would loop given a `setRuns` inside; predicted the effect runs once on load and not when the count button is clicked; explained that `useEffect` sits above `return` because JSX is markup and hooks belong in the component's setup. 2026-09-04: after exploring why the fetch helper can't be passed to `useEffect` directly as an `async` function, correctly restated in own words that `useEffect`'s return slot must be `undefined` or a plain cleanup function, and that `async` functions always return a `Promise` instead, which is the actual source of the restriction (not a general ban on async arrow functions). Also reasoned correctly that moving the helper outside the component entirely would break its access to `setRuns` via closure (asked but not yet confirmed by them running it). 2026-12-21: recalled that `[]` means the effect runs once at page start, but said that was all they remembered and did not know what else to use it for. After the "reach something outside React" explanation, put `[longOnly]` in the brackets correctly and explained that flipping `longOnly` sets the effect off because it is the watched value.
 
 ## callbacks
 
@@ -301,24 +301,24 @@
 - status: practicing
 - depends-on: postgres-setup
 - introduced: 2026-09-09
-- last-reviewed: 2026-12-17
-- evidence: Ran `psql -l` themselves to check for a running server and again to verify the new database existed; correctly predicted it would list the machine's databases. 2026-09-27: on review, recalled and ran `psql -l` unprompted to confirm the database name; connected with `psql training_board` and correctly predicted the `training_board=#` prompt change; discovered `psql`'s multi-line continuation prompt (`-#`/`(#`) behavior for readability. 2026-10-28: after a month away, said they remembered none of the `psql` commands; reconnected with `psql training_board` and correctly read the `training_board=#` prompt as "I'm talking to the database"; ran `\d` and `\d runs` themselves; forgot the `;` once (statement silently waited), and learned Ctrl+C to discard a half-typed statement. 2026-12-17: after 7 weeks, again recalled no `psql` commands; was given `psql training_board` and correctly read `training_board=#` as connected to that database; ran `\d` (didn't know what to expect; walked through its Schema/Name/Type/Owner columns) and `\d runs` themselves. Asked how SQL differs from Postgres — taught language vs program vs client. Staying at practicing: reads output well, but the commands are not yet recalled.
+- last-reviewed: 2026-12-22
+- evidence: Ran `psql -l` themselves to check for a running server and again to verify the new database existed; correctly predicted it would list the machine's databases. 2026-09-27: on review, recalled and ran `psql -l` unprompted to confirm the database name; connected with `psql training_board` and correctly predicted the `training_board=#` prompt change; discovered `psql`'s multi-line continuation prompt (`-#`/`(#`) behavior for readability. 2026-10-28: after a month away, said they remembered none of the `psql` commands; reconnected with `psql training_board` and correctly read the `training_board=#` prompt as "I'm talking to the database"; ran `\d` and `\d runs` themselves; forgot the `;` once (statement silently waited), and learned Ctrl+C to discard a half-typed statement. 2026-12-17: after 7 weeks, again recalled no `psql` commands; was given `psql training_board` and correctly read `training_board=#` as connected to that database; ran `\d` (didn't know what to expect; walked through its Schema/Name/Type/Owner columns) and `\d runs` themselves. Asked how SQL differs from Postgres — taught language vs program vs client. Staying at practicing: reads output well, but the commands are not yet recalled. 2026-12-22: ran plain `\d` unprompted to confirm the new table; was told `\d table_name` when they asked how to see a table's columns.
 
 ## tables-and-schemas
 
 - status: practicing
 - depends-on: postgres-setup
 - introduced: 2026-09-27
-- last-reviewed: 2026-12-17
-- evidence: Connected with `psql training_board`, correctly predicted the `training_board=#` prompt shape confirmed connection. Correctly reasoned distance/duration needed a number type (not text) so filtering/comparison works numerically rather than character-by-character, and picked `NUMERIC` over `REAL` after being shown the exact-vs-imprecise tradeoff. Wrote and ran the full `CREATE TABLE runs (...)` statement themselves, correctly predicted the `CREATE TABLE` confirmation output. Read `\d runs` output and correctly reasoned that a nullable column (`distance_km`) would accept an insert with that value omitted. 2026-10-28: on review after a month, could not recall the columns; reasoned them back from what a run is (id, date, distance, duration) and confirmed with `\d runs`. Asked unprompted about `runs_id_seq` in `\d` output. Break-it: correctly predicted `'5km'` into a `numeric` column would be rejected, then predicted `'5'` (quoted) would still work via conversion — confirmed; the type guards the content, not the quoting. Staying at practicing. 2026-12-17: predicted `distance_km` was "probably just a number or integer"; read `numeric` from `\d runs` and asked how it relates to integer/double — retaught exact (`numeric`) vs whole (`integer`) vs approximate (`real`/`double precision`).
+- last-reviewed: 2026-12-22
+- evidence: Connected with `psql training_board`, correctly predicted the `training_board=#` prompt shape confirmed connection. Correctly reasoned distance/duration needed a number type (not text) so filtering/comparison works numerically rather than character-by-character, and picked `NUMERIC` over `REAL` after being shown the exact-vs-imprecise tradeoff. Wrote and ran the full `CREATE TABLE runs (...)` statement themselves, correctly predicted the `CREATE TABLE` confirmation output. Read `\d runs` output and correctly reasoned that a nullable column (`distance_km`) would accept an insert with that value omitted. 2026-10-28: on review after a month, could not recall the columns; reasoned them back from what a run is (id, date, distance, duration) and confirmed with `\d runs`. Asked unprompted about `runs_id_seq` in `\d` output. Break-it: correctly predicted `'5km'` into a `numeric` column would be rejected, then predicted `'5'` (quoted) would still work via conversion — confirmed; the type guards the content, not the quoting. Staying at practicing. 2026-12-17: predicted `distance_km` was "probably just a number or integer"; read `numeric` from `\d runs` and asked how it relates to integer/double — retaught exact (`numeric`) vs whole (`integer`) vs approximate (`real`/`double precision`). 2026-12-22: chose text / a decimal type / integer for exercise, weight and reps, and changed the unit to lbs. Wrote the `lifting_sets` CREATE TABLE themselves from the `runs` model and checked it with `\d`.
 
 ## primary-keys
 
 - status: practicing
 - depends-on: tables-and-schemas
 - introduced: 2026-09-27
-- last-reviewed: 2026-10-28
-- evidence: After `SERIAL PRIMARY KEY` was explained, correctly predicted that deleting row 2 of (1,2,3) and inserting a new row would yield ids 1,3,4 — no backfill, no reuse. 2026-10-28: reasoned from the name that `runs_id_seq` hands out ids to new rows (said "append"; refined to "next unused number"); predicted the first row's id as "0 or 1", then committed to 1 for the read-back — correct; predicted 2 and 3 for a two-row insert — correct.
+- last-reviewed: 2026-12-22
+- evidence: After `SERIAL PRIMARY KEY` was explained, correctly predicted that deleting row 2 of (1,2,3) and inserting a new row would yield ids 1,3,4 — no backfill, no reuse. 2026-10-28: reasoned from the name that `runs_id_seq` hands out ids to new rows (said "append"; refined to "next unused number"); predicted the first row's id as "0 or 1", then committed to 1 for the read-back — correct; predicted 2 and 3 for a two-row insert — correct. 2026-12-22: on review after 8 weeks, misread the question at first (one row for all three sets); once shown three identical rows, reasoned that they cannot be told apart and "we would need a unique identification". The term "primary key" was supplied.
 
 ## sql-select
 
@@ -333,24 +333,24 @@
 - status: practicing
 - depends-on: tables-and-schemas
 - introduced: 2026-10-28
-- last-reviewed: 2026-12-17
-- evidence: First attempt omitted both the column list and the `VALUES` parentheses (had read the column list as a placeholder); after comparing against the template, explained in own words that the column list tells Postgres which value goes in which column. Then wrote a working single-row insert and a two-row `VALUES (...), (...)` insert; correctly read `INSERT 0 2` as two rows inserted (the 0 is a legacy field). 2026-12-17: after the break, didn't recall where the 4 existing rows came from or how to insert multiple rows; asked if one statement on two lines must be run "at once" (taught: `;` ends a statement). Asked unprompted for a "today" keyword (taught `CURRENT_DATE`, unquoted) and wrote a single-row insert with it; asked what `INSERT 0 1` meant; then wrote a working two-row insert from the template. Skipped the id predictions both times.
+- last-reviewed: 2026-12-22
+- evidence: First attempt omitted both the column list and the `VALUES` parentheses (had read the column list as a placeholder); after comparing against the template, explained in own words that the column list tells Postgres which value goes in which column. Then wrote a working single-row insert and a two-row `VALUES (...), (...)` insert; correctly read `INSERT 0 2` as two rows inserted (the 0 is a legacy field). 2026-12-17: after the break, didn't recall where the 4 existing rows came from or how to insert multiple rows; asked if one statement on two lines must be run "at once" (taught: `;` ends a statement). Asked unprompted for a "today" keyword (taught `CURRENT_DATE`, unquoted) and wrote a single-row insert with it; asked what `INSERT 0 1` meant; then wrote a working two-row insert from the template. Skipped the id predictions both times. 2026-12-22: asked how to look up a table's columns before writing an INSERT; inserted three lifting sets themselves.
 
 ## sql-quoting
 
-- status: introduced
+- status: practicing
 - depends-on: sql-insert
 - introduced: 2026-10-28
-- last-reviewed: 2026-10-28
-- evidence: Guessed double quotes would fix a syntax error; was taught single quotes = values, double quotes = names (columns/tables). Used single-quoted dates correctly afterward. No independent check yet.
+- last-reviewed: 2026-12-22
+- evidence: Guessed double quotes would fix a syntax error; was taught single quotes = values, double quotes = names (columns/tables). Used single-quoted dates correctly afterward. No independent check yet. 2026-12-22: predicted Postgres would add the quotes around a bare `bench`; wrong. Ran it, saw the error point at `bench`, and concluded it needs quotes. Got single quotes working, but said they don't get why; the value-vs-name rule was then explained. Not yet checked.
 
 ## sql-where
 
 - status: practicing
 - depends-on: sql-select
 - introduced: 2026-12-17
-- last-reviewed: 2026-12-17
-- evidence: Asked how to "grab one specifically"; after `WHERE id = 6` was shown, wrote their own query for runs over 5 km and correctly predicted 0 rows by reading the data first (all rows were ≤ 5). Untested: the `>` vs `>=` boundary.
+- last-reviewed: 2026-12-18
+- evidence: Asked how to "grab one specifically"; after `WHERE id = 6` was shown, wrote their own query for runs over 5 km and correctly predicted 0 rows by reading the data first (all rows were ≤ 5). Untested: the `>` vs `>=` boundary. 2026-12-18: boundary now tested — asked whether an exact 5.0 km run passes `> %s`, said no, "strictly greater than 5", and changed it to `>=`. Predicted `/runs?min_km=5` = "anything ≥ 5", then counted 6 of 7 in the browser.
 
 ## sql-vs-postgres
 
@@ -362,35 +362,68 @@
 
 ## parameterized-queries
 
-- status: seed
+- status: practicing
 - depends-on: sql-select, sql-insert
-- introduced: —
-- last-reviewed: —
-- evidence: —
+- introduced: 2026-12-17
+- last-reviewed: 2026-12-21
+- evidence: 2026-12-17: explained (`%s` placeholder + values sent separately) but not built yet — the `min_km` filter is the remaining half of section 4 task 5. Restated in own words: "a way to handle against SQL injection" — correct. 2026-12-18: built the `min_km` filter. First fill-in hardcoded `> 5k` instead of using the placeholder; predicted correctly that `?min_km=10` would still return >5 runs because the 5 was hardcoded. Said they'd never been shown what to put — after a parallel worked example (`WHERE id = %s`, `(6,)`), placed `%s` correctly. Asked why a tuple (taught: `execute(sql, values)` takes one container, PEP 249), whether always a tuple (sequence or dict), why `%s` if s means string (it means "a value", any type). Break-it: predicted `(min_km)` without the comma would "still run" — wrong; got 500, read the terminal's last line `TypeError: object of type 'float' has no len()`. Was confused that `(x,)` has "an empty value" — taught one-item tuple; declined a `len()` verification as trivia and asked to understand the code instead. Final restatement: "psycopg takes care of the conversion to properly call postgres" — partly; the separate-values point wasn't in their words. 2026-12-21: confused it with "query parameter" (similar names), and struggled for a long stretch with how `%s` differs from pasting the value in. Restated that the value sent is the value itself, but later still thought a `0; DELETE ...` value would be run. Ended at "somewhat of an understanding", self-reported. Needs re-teaching with their own text column in `lifting_sets`, tracing their real code in order.
 
 ## sql-injection
 
-- status: seed
+- status: practicing
 - depends-on: parameterized-queries
-- introduced: —
-- last-reviewed: —
-- evidence: —
+- introduced: 2026-12-17
+- last-reviewed: 2026-12-21
+- evidence: 2026-12-17: shown the `0; DROP TABLE runs` glued-string example; connected it to parameterized queries in own words. No independent check yet. 2026-12-18 (requested refresher, retrieval-first): first said only "some kind of sql injection"; given `?min_km=0; DROP TABLE runs`, explained in own words it drops the table "cuz it will assume DROP TABLE runs is also an sql command i gave" — correct mechanism. Then asked if they were really protected; reasoned unprompted that the old no-input `/runs` could not have been injected because "no extra information was needed" — correct (injection needs outside input + gluing). Linked the risk to adding the filter, and named f-strings as the cause (refined: any gluing — `+`, `.format`, `%` too). 2026-12-21: spotted `${min_km}` in the fetch URL and asked unprompted whether it was an injection risk (it is not, since a URL is not SQL).
 
 ## database-connections
 
-- status: introduced
+- status: practicing
 - depends-on: postgres-setup, secrets-and-dotenv
 - introduced: 2026-12-17
 - last-reviewed: 2026-12-17
-- evidence: Asked where the connection-string format comes from ("I don't want to do this blindly") — pointed to the PostgreSQL docs' Connection URIs section and walked through user/host/port/database. Looked it up themselves and noticed the docs' shape includes a password; taught it lives inside `userspec` and why local Postgres doesn't need one. Predicted `psql postgresql://kelp@localhost:5432/training_board` would connect just like `psql training_board` — confirmed. Python hasn't used the string yet.
+- evidence: Asked where the connection-string format comes from ("I don't want to do this blindly") — pointed to the PostgreSQL docs' Connection URIs section and walked through user/host/port/database. Looked it up themselves and noticed the docs' shape includes a password; taught it lives inside `userspec` and why local Postgres doesn't need one. Predicted `psql postgresql://kelp@localhost:5432/training_board` would connect just like `psql training_board` — confirmed. Python hasn't used the string yet. 2026-12-17: asked why use psycopg instead of doing it manually (taught: driver over Postgres's wire protocol, built on libpq like `psql`). Restated the `/runs` flow in own words (connect first, SQL inside `execute()`, return the rows) and asked for `with` and `fetchall` to be explained. Predicted `/runs` would show "whatever we have inside training_board" — confirmed 7 real rows in the browser and on the React page.
+
+
+## cursors-and-fetch
+
+- status: introduced
+- depends-on: database-connections
+- introduced: 2026-12-17
+- last-reviewed: 2026-12-17
+- evidence: Filled `SELECT * FROM runs` into `conn.execute(...)` correctly. Asked for the docs (read the psycopg cursor page). Reasoned unprompted that `.fetchall()` on a single-row `WHERE` query would still work and return a one-element list — correct. Asked whether `fetchall` returns a list of dicts — and initially credited the list to `dict_row`; separated: list from `fetchall`, row shape from `row_factory`. Cursor "remaining" check missed (answered `rest` = all 7 after a `fetchone()`, having read it as separate cursors) — not yet demonstrated.
+
+## query-parameters
+
+- status: practicing
+- depends-on: endpoints-and-routes, fastapi-basics
+- introduced: 2026-12-18
+- last-reviewed: 2026-12-21
+- evidence: 2026-12-18: was confused what `?min_km=5` was and lumped it in with "database stuff"; after the URL → FastAPI → Postgres three-hop picture, restated in own words: stuff after `?` is extra information, `&` adds more parameters. Asked how anyone knows the name `min_km` (taught: the backend picks it via the function argument name; `/docs` publishes it). Noticed unprompted that plain `/runs` still returned everything and asked why; then explained the default themselves: "we set min_km as 0, and if given extra information we change the val" — correct. 2026-12-21: recalled the idea of `?min_km` but not the term. Reasoned that `?minimum_run` would not work because the function parameter is named `min_km`.
+
+## python-with-statement
+
+- status: introduced
+- depends-on: none
+- introduced: 2026-12-17
+- last-reviewed: 2026-12-17
+- evidence: First time seeing `with`; asked about it. Taught via the phone-call picture (hang up automatically, even on error) and the connection limit. No check yet.
+
+## python-dicts-vs-tuples
+
+- status: introduced
+- depends-on: none
+- introduced: 2026-12-17
+- last-reviewed: 2026-12-18
+- evidence: Asked whether `{}` was a tuple. Taught: dict = name/value pairs (like a JS object), tuple = positional; psycopg rows are tuples by default, dicts with `dict_row`. No check yet. 2026-12-18: met the one-item tuple `(min_km,)`; read the trailing comma as "an empty value". Taught: the comma makes the tuple, `(5)` is just 5. Not yet demonstrated.
 
 ## env-and-environment-variables
 
-- status: introduced
+- status: practicing
 - depends-on: secrets-and-dotenv
 - introduced: 2026-12-17
 - last-reviewed: 2026-12-17
-- evidence: Taught the `.env` line format (`NAME=value`, no spaces around `=`, no quotes) and the `DATABASE_URL` naming convention; wrote the line correctly in `backend/.env`. Reading it from Python comes next task.
+- evidence: Taught the `.env` line format (`NAME=value`, no spaces around `=`, no quotes) and the `DATABASE_URL` naming convention; wrote the line correctly in `backend/.env`. Reading it from Python comes next task. 2026-12-17: filled `os.environ["DATABASE_URL"]` correctly in `main.py`; predicted a misspelled name would crash on startup — correct (KeyError). Asked what `os`/`os.environ`/`load_dotenv()` are; restated in own words: "load_dotenv() loads the information and os.environ grabs it"; rewrote the code comment in their own words.
 
 ## what-is-an-api
 
@@ -482,11 +515,11 @@
 
 ## input-validation
 
-- status: seed
+- status: introduced
 - depends-on: post-requests
-- introduced: —
-- last-reviewed: —
-- evidence: —
+- introduced: 2026-12-21
+- last-reviewed: 2026-12-21
+- evidence: — 2026-12-21: connected `min_km: float` to rejecting a value that is not a number, and said starting from that would have made the `%s` explanation easier.
 
 ## computing-derived-values
 
@@ -583,3 +616,43 @@
 - introduced: —
 - last-reviewed: —
 - evidence: —
+
+## react-re-render
+
+- status: practicing
+- depends-on: react-state
+- introduced: 2026-12-21
+- last-reviewed: 2026-12-21
+- evidence: 2026-12-21: guessed that a state update makes React return an updated app; the "same function called again" wording was supplied.
+
+## ternary-operator
+
+- status: practicing
+- depends-on: short-circuit-conditional-rendering
+- introduced: 2026-12-21
+- last-reviewed: 2026-12-21
+- evidence: 2026-12-21: asked for it, then rewrote their own four-line `if` as `longOnly ? 5 : 0` correctly on the first try.
+
+## onclick-handlers
+
+- status: practicing
+- depends-on: arrow-function-syntax, react-state
+- introduced: 2026-12-21
+- last-reviewed: 2026-12-21
+- evidence: 2026-12-21: asked how to read `onClick={() => ...}`, then wrote a working toggle button with `setLongOnly(!longOnly)` after a parallel example. Restated that braces inside JSX mean "this is JavaScript".
+
+## let-vs-const
+
+- status: introduced
+- depends-on: typescript-basics
+- introduced: 2026-12-21
+- last-reviewed: 2026-12-21
+- evidence: 2026-12-21: reassigned a `const`, then fixed it with `let` after the rule was explained.
+
+## memory-vs-disk
+
+- status: practicing
+- depends-on: postgres-setup
+- introduced: 2026-12-22
+- last-reviewed: 2026-12-22
+- evidence: Predicted the three rows would survive a full Postgres restart, then restarted it and saw them. After memory vs disk was explained, correctly said a plain Python list would be empty after a uvicorn restart because it exists only in RAM.
