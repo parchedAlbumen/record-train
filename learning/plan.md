@@ -85,7 +85,11 @@
 
   _Done 2026-12-22: columns are `id`, `date`, `exercise`, `weight_lbs`, `reps`, one row per set. The table exists only in local Postgres; no file in the repo records its CREATE TABLE. Sets are not shown on the page yet, though the section deliverable asks for it._
 
-- [ ] Cleanup: remove stale comments, use or remove `loading`, clear `error` after a successful load, and save the `CREATE TABLE` statements in the repo
+- [x] Cleanup: remove stale comments, use or remove `loading`, clear `error` after a successful load, and save the `CREATE TABLE` statements in the repo
+
+  _Done 2026-12-22: `setError(null)` added and tested in the browser; `backend/schema.sql` written and tested on an empty database._
+
+- [ ] Show the lifting sets on the page: a `/sets` endpoint, then a list in `App.tsx`
 
 - [ ] Commit the database work
 

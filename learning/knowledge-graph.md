@@ -61,8 +61,8 @@
 - status: practicing
 - depends-on: none
 - introduced: 2026-08-21
-- last-reviewed: 2026-12-17
-- evidence: Correctly predicted `git status` would show everything as untracked right after `git init`; correctly reasoned that deleting `.git/` would leave working files untouched. 2026-09-01: correctly reasoned that an uncommitted-but-committed-locally change is lost forever if the machine dies before a push. 2026-09-09: on review, correctly reasoned unprompted (no nudge needed this time) that an unstaged, uncommitted change would be lost entirely if the machine died, since no other copy exists anywhere. 2026-12-17: after 3 months without git, asked for help reading `git status` and first read "modified" files as "updating to my repo"; after the walkthrough, correctly concluded that `git add .` → push would carry exactly the 4 modified files and not the ignored `.env`.
+- last-reviewed: 2026-12-22
+- evidence: Correctly predicted `git status` would show everything as untracked right after `git init`; correctly reasoned that deleting `.git/` would leave working files untouched. 2026-09-01: correctly reasoned that an uncommitted-but-committed-locally change is lost forever if the machine dies before a push. 2026-09-09: on review, correctly reasoned unprompted (no nudge needed this time) that an unstaged, uncommitted change would be lost entirely if the machine died, since no other copy exists anywhere. 2026-12-17: after 3 months without git, asked for help reading `git status` and first read "modified" files as "updating to my repo"; after the walkthrough, correctly concluded that `git add .` → push would carry exactly the 4 modified files and not the ignored `.env`. 2026-12-22: `git add .` committed only 1 of 5 files; worked out it was because they were inside a subfolder, suggested `git add -A`, and pushed the rest themselves.
 
 ## commits
 
@@ -237,8 +237,8 @@
 - status: practicing
 - depends-on: react-state
 - introduced: 2026-09-02
-- last-reviewed: 2026-12-21
-- evidence: Predicted correctly that omitting the dependency array makes the effect run on every render, and reasoned it would loop given a `setRuns` inside; predicted the effect runs once on load and not when the count button is clicked; explained that `useEffect` sits above `return` because JSX is markup and hooks belong in the component's setup. 2026-09-04: after exploring why the fetch helper can't be passed to `useEffect` directly as an `async` function, correctly restated in own words that `useEffect`'s return slot must be `undefined` or a plain cleanup function, and that `async` functions always return a `Promise` instead, which is the actual source of the restriction (not a general ban on async arrow functions). Also reasoned correctly that moving the helper outside the component entirely would break its access to `setRuns` via closure (asked but not yet confirmed by them running it). 2026-12-21: recalled that `[]` means the effect runs once at page start, but said that was all they remembered and did not know what else to use it for. After the "reach something outside React" explanation, put `[longOnly]` in the brackets correctly and explained that flipping `longOnly` sets the effect off because it is the watched value.
+- last-reviewed: 2026-12-22
+- evidence: Predicted correctly that omitting the dependency array makes the effect run on every render, and reasoned it would loop given a `setRuns` inside; predicted the effect runs once on load and not when the count button is clicked; explained that `useEffect` sits above `return` because JSX is markup and hooks belong in the component's setup. 2026-09-04: after exploring why the fetch helper can't be passed to `useEffect` directly as an `async` function, correctly restated in own words that `useEffect`'s return slot must be `undefined` or a plain cleanup function, and that `async` functions always return a `Promise` instead, which is the actual source of the restriction (not a general ban on async arrow functions). Also reasoned correctly that moving the helper outside the component entirely would break its access to `setRuns` via closure (asked but not yet confirmed by them running it). 2026-12-21: recalled that `[]` means the effect runs once at page start, but said that was all they remembered and did not know what else to use it for. After the "reach something outside React" explanation, put `[longOnly]` in the brackets correctly and explained that flipping `longOnly` sets the effect off because it is the watched value. 2026-12-22: asked how `loadRuns` can be created and called inside the effect, and whether the outer function could be async. After several explanations, restated it: a function you define has to be called, while commands written directly inside just run. Said the try/catch part is easy but the useEffect syntax is hard to read.
 
 ## callbacks
 
@@ -269,8 +269,8 @@
 - status: practicing
 - depends-on: react-state, fetch
 - introduced: 2026-09-04
-- last-reviewed: 2026-09-04
-- evidence: Correctly predicted that a failed fetch with no error handling would fail silently (empty list, no visible sign anything broke). After the fix, correctly predicted the error message would appear when the backend was down, and that runs would reappear once it was restarted; both confirmed live in the browser.
+- last-reviewed: 2026-12-22
+- evidence: Correctly predicted that a failed fetch with no error handling would fail silently (empty list, no visible sign anything broke). After the fix, correctly predicted the error message would appear when the backend was down, and that runs would reappear once it was restarted; both confirmed live in the browser. 2026-12-22: with the bug pointed out, said the old message is still in `error` after a successful load; placed `setError(null)` after the awaits themselves and confirmed in the browser that the message clears.
 
 ## try-catch
 
@@ -285,8 +285,8 @@
 - status: practicing
 - depends-on: arrow-function-syntax
 - introduced: 2026-09-04
-- last-reviewed: 2026-09-04
-- evidence: Correctly reasoned that `a && b` stops immediately without evaluating `b` when `a` is falsy, and evaluates/returns `b` when `a` is truthy. Initially said the falsy branch becomes literal `false`; corrected after a nudge to see `&&` returns the original value (`null`), not a converted boolean.
+- last-reviewed: 2026-12-22
+- evidence: Correctly reasoned that `a && b` stops immediately without evaluating `b` when `a` is falsy, and evaluates/returns `b` when `a` is truthy. Initially said the falsy branch becomes literal `false`; corrected after a nudge to see `&&` returns the original value (`null`), not a converted boolean. 2026-12-22: read `{error && <p>...}` correctly but did not get why it works; after the explanation, predicted `{error && <p>hi</p>}` shows "hi".
 
 ## postgres-setup
 
@@ -422,8 +422,8 @@
 - status: practicing
 - depends-on: secrets-and-dotenv
 - introduced: 2026-12-17
-- last-reviewed: 2026-12-17
-- evidence: Taught the `.env` line format (`NAME=value`, no spaces around `=`, no quotes) and the `DATABASE_URL` naming convention; wrote the line correctly in `backend/.env`. Reading it from Python comes next task. 2026-12-17: filled `os.environ["DATABASE_URL"]` correctly in `main.py`; predicted a misspelled name would crash on startup — correct (KeyError). Asked what `os`/`os.environ`/`load_dotenv()` are; restated in own words: "load_dotenv() loads the information and os.environ grabs it"; rewrote the code comment in their own words.
+- last-reviewed: 2026-12-22
+- evidence: Taught the `.env` line format (`NAME=value`, no spaces around `=`, no quotes) and the `DATABASE_URL` naming convention; wrote the line correctly in `backend/.env`. Reading it from Python comes next task. 2026-12-17: filled `os.environ["DATABASE_URL"]` correctly in `main.py`; predicted a misspelled name would crash on startup — correct (KeyError). Asked what `os`/`os.environ`/`load_dotenv()` are; restated in own words: "load_dotenv() loads the information and os.environ grabs it"; rewrote the code comment in their own words. 2026-12-22: described a shared online database (like Supabase) that every app connects to by URL.
 
 ## what-is-an-api
 
@@ -656,3 +656,19 @@
 - introduced: 2026-12-22
 - last-reviewed: 2026-12-22
 - evidence: Predicted the three rows would survive a full Postgres restart, then restarted it and saw them. After memory vs disk was explained, correctly said a plain Python list would be empty after a uvicorn restart because it exists only in RAM.
+
+## schema-file
+
+- status: practicing
+- depends-on: tables-and-schemas
+- introduced: 2026-12-22
+- last-reviewed: 2026-12-22
+- evidence: Asked what the file is for before writing it. Reasoned unprompted that recreating the tables would not bring the data back. Wrote `backend/schema.sql` themselves, predicted it would fail on the real database because the tables already exist, ran it and confirmed.
+
+## database-backups
+
+- status: seed
+- depends-on: schema-file
+- introduced: —
+- last-reviewed: —
+- evidence: — (`pg_dump` mentioned 2026-12-22; comes due once real lifting sets are being logged)
