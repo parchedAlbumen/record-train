@@ -1,1 +1,1 @@
-record-train, personal dashboard that pulls my strava running information and lets me log lifting sessions manually.
+record-train, personal dashboard that d lets me log lifting sessions manually.
