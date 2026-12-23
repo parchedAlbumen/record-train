@@ -104,6 +104,18 @@ _Added 2026-12-22, the learner's own feature idea. Plans are made by the user, n
 
 - [ ] Save plans to Postgres, and load them when the page opens
 
+  _Split into three parts on 2026-12-22:_
+
+  - [x] Part 1: design and create the tables, and store real plans
+
+    _`plans` and `plan_exercises`, linked by `plan_id`. Upper 1 (10 exercises) and Upper 2 (11) are in local Postgres. `reps` holds one number per exercise instead of a range. `weight_lbs` is 0 for now: the PR will be worked out from `lifting_sets` in section 7, not stored in the plan._
+
+  - [ ] Part 2: load a plan's exercises when the page opens
+
+    _Backend done and tested: `/plan_exercises?plan_id=1`. **Pick up here:** in `src/WorkoutPlan.tsx`, add a `useEffect` that fetches it, modelled on `loadRuns` in `App.tsx`, and start `exercises` as `[]`. Open question to answer first: which field in the `Exercise` type doesn't match the JSON from the backend, and what will the list show because of it?_
+
+  - [ ] Part 3: save a plan from the form (the page sends data to the backend for the first time)
+
 - [ ] Current session: pick a plan and see its exercises
 
 - [ ] Log a set to `lifting_sets`, show the sets logged so far, and add undo

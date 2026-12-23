@@ -36,3 +36,12 @@ def list_runs(min_km: float = 0):
             (min_km,)
         ).fetchall()
     return rows
+
+@app.get("/plan_exercises")
+def list_exercises(plan_id: int):
+    with psycopg.connect(DATABASE_URL, row_factory=dict_row) as conn:
+        rows = conn.execute(
+            "SELECT * FROM plan_exercises WHERE plan_id = %s ORDER BY id",
+            (plan_id,)
+        ).fetchall() 
+    return rows

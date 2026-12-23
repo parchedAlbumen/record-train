@@ -165,8 +165,8 @@
 - status: practicing
 - depends-on: http-requests-and-responses
 - introduced: 2026-08-27
-- last-reviewed: 2026-09-01
-- evidence: Given a two-route example, said `list_runs` runs 0 times at startup and only when a request hits `/runs` — separated route registration from per-request dispatch. 2026-09-01: wrote a working `/run` route from scratch unprompted, then reshaped it into `/runs` returning a list of dicts matching the requested shape.
+- last-reviewed: 2026-12-22
+- evidence: Given a two-route example, said `list_runs` runs 0 times at startup and only when a request hits `/runs` — separated route registration from per-request dispatch. 2026-09-01: wrote a working `/run` route from scratch unprompted, then reshaped it into `/runs` returning a list of dicts matching the requested shape. 2026-12-22 (evening): review passed from memory: `@app.get("/runs")` means a call to `/runs` runs `list_runs`. Then wrote `/plan_exercises` using `list_runs` as the model. Left the leading `/` off the path, which gave a 404, and found it by comparing with the `/runs` line.
 
 ## json
 
@@ -310,7 +310,7 @@
 - depends-on: postgres-setup
 - introduced: 2026-09-27
 - last-reviewed: 2026-12-22
-- evidence: Connected with `psql training_board`, correctly predicted the `training_board=#` prompt shape confirmed connection. Correctly reasoned distance/duration needed a number type (not text) so filtering/comparison works numerically rather than character-by-character, and picked `NUMERIC` over `REAL` after being shown the exact-vs-imprecise tradeoff. Wrote and ran the full `CREATE TABLE runs (...)` statement themselves, correctly predicted the `CREATE TABLE` confirmation output. Read `\d runs` output and correctly reasoned that a nullable column (`distance_km`) would accept an insert with that value omitted. 2026-10-28: on review after a month, could not recall the columns; reasoned them back from what a run is (id, date, distance, duration) and confirmed with `\d runs`. Asked unprompted about `runs_id_seq` in `\d` output. Break-it: correctly predicted `'5km'` into a `numeric` column would be rejected, then predicted `'5'` (quoted) would still work via conversion — confirmed; the type guards the content, not the quoting. Staying at practicing. 2026-12-17: predicted `distance_km` was "probably just a number or integer"; read `numeric` from `\d runs` and asked how it relates to integer/double — retaught exact (`numeric`) vs whole (`integer`) vs approximate (`real`/`double precision`). 2026-12-22: chose text / a decimal type / integer for exercise, weight and reps, and changed the unit to lbs. Wrote the `lifting_sets` CREATE TABLE themselves from the `runs` model and checked it with `\d`.
+- evidence: Connected with `psql training_board`, correctly predicted the `training_board=#` prompt shape confirmed connection. Correctly reasoned distance/duration needed a number type (not text) so filtering/comparison works numerically rather than character-by-character, and picked `NUMERIC` over `REAL` after being shown the exact-vs-imprecise tradeoff. Wrote and ran the full `CREATE TABLE runs (...)` statement themselves, correctly predicted the `CREATE TABLE` confirmation output. Read `\d runs` output and correctly reasoned that a nullable column (`distance_km`) would accept an insert with that value omitted. 2026-10-28: on review after a month, could not recall the columns; reasoned them back from what a run is (id, date, distance, duration) and confirmed with `\d runs`. Asked unprompted about `runs_id_seq` in `\d` output. Break-it: correctly predicted `'5km'` into a `numeric` column would be rejected, then predicted `'5'` (quoted) would still work via conversion — confirmed; the type guards the content, not the quoting. Staying at practicing. 2026-12-17: predicted `distance_km` was "probably just a number or integer"; read `numeric` from `\d runs` and asked how it relates to integer/double — retaught exact (`numeric`) vs whole (`integer`) vs approximate (`real`/`double precision`). 2026-12-22: chose text / a decimal type / integer for exercise, weight and reps, and changed the unit to lbs. Wrote the `lifting_sets` CREATE TABLE themselves from the `runs` model and checked it with `\d`. 2026-12-22 (evening): wrote `plans` and `plan_exercises` in `schema.sql`. Fixed after review: missing `sets` column, unclear table names, and a comma after the last column. Asked whether `lifting_sets` needs a `sets` column (no, each row is one set).
 
 ## primary-keys
 
@@ -365,8 +365,8 @@
 - status: practicing
 - depends-on: sql-select, sql-insert
 - introduced: 2026-12-17
-- last-reviewed: 2026-12-21
-- evidence: 2026-12-17: explained (`%s` placeholder + values sent separately) but not built yet — the `min_km` filter is the remaining half of section 4 task 5. Restated in own words: "a way to handle against SQL injection" — correct. 2026-12-18: built the `min_km` filter. First fill-in hardcoded `> 5k` instead of using the placeholder; predicted correctly that `?min_km=10` would still return >5 runs because the 5 was hardcoded. Said they'd never been shown what to put — after a parallel worked example (`WHERE id = %s`, `(6,)`), placed `%s` correctly. Asked why a tuple (taught: `execute(sql, values)` takes one container, PEP 249), whether always a tuple (sequence or dict), why `%s` if s means string (it means "a value", any type). Break-it: predicted `(min_km)` without the comma would "still run" — wrong; got 500, read the terminal's last line `TypeError: object of type 'float' has no len()`. Was confused that `(x,)` has "an empty value" — taught one-item tuple; declined a `len()` verification as trivia and asked to understand the code instead. Final restatement: "psycopg takes care of the conversion to properly call postgres" — partly; the separate-values point wasn't in their words. 2026-12-21: confused it with "query parameter" (similar names), and struggled for a long stretch with how `%s` differs from pasting the value in. Restated that the value sent is the value itself, but later still thought a `0; DELETE ...` value would be run. Ended at "somewhat of an understanding", self-reported. Needs re-teaching with their own text column in `lifting_sets`, tracing their real code in order.
+- last-reviewed: 2026-12-22
+- evidence: 2026-12-17: explained (`%s` placeholder + values sent separately) but not built yet — the `min_km` filter is the remaining half of section 4 task 5. Restated in own words: "a way to handle against SQL injection" — correct. 2026-12-18: built the `min_km` filter. First fill-in hardcoded `> 5k` instead of using the placeholder; predicted correctly that `?min_km=10` would still return >5 runs because the 5 was hardcoded. Said they'd never been shown what to put — after a parallel worked example (`WHERE id = %s`, `(6,)`), placed `%s` correctly. Asked why a tuple (taught: `execute(sql, values)` takes one container, PEP 249), whether always a tuple (sequence or dict), why `%s` if s means string (it means "a value", any type). Break-it: predicted `(min_km)` without the comma would "still run" — wrong; got 500, read the terminal's last line `TypeError: object of type 'float' has no len()`. Was confused that `(x,)` has "an empty value" — taught one-item tuple; declined a `len()` verification as trivia and asked to understand the code instead. Final restatement: "psycopg takes care of the conversion to properly call postgres" — partly; the separate-values point wasn't in their words. 2026-12-21: confused it with "query parameter" (similar names), and struggled for a long stretch with how `%s` differs from pasting the value in. Restated that the value sent is the value itself, but later still thought a `0; DELETE ...` value would be run. Ended at "somewhat of an understanding", self-reported. Needs re-teaching with their own text column in `lifting_sets`, tracing their real code in order. 2026-12-22 (evening): wrote `WHERE plan_id = %s` with `(plan_id,)` correctly on the first try, with `list_runs` as the model. The explanation of why `%s` is safe was not re-checked; a text value is still the case to test.
 
 ## sql-injection
 
@@ -398,8 +398,8 @@
 - status: practicing
 - depends-on: endpoints-and-routes, fastapi-basics
 - introduced: 2026-12-18
-- last-reviewed: 2026-12-21
-- evidence: 2026-12-18: was confused what `?min_km=5` was and lumped it in with "database stuff"; after the URL → FastAPI → Postgres three-hop picture, restated in own words: stuff after `?` is extra information, `&` adds more parameters. Asked how anyone knows the name `min_km` (taught: the backend picks it via the function argument name; `/docs` publishes it). Noticed unprompted that plain `/runs` still returned everything and asked why; then explained the default themselves: "we set min_km as 0, and if given extra information we change the val" — correct. 2026-12-21: recalled the idea of `?min_km` but not the term. Reasoned that `?minimum_run` would not work because the function parameter is named `min_km`.
+- last-reviewed: 2026-12-22
+- evidence: 2026-12-18: was confused what `?min_km=5` was and lumped it in with "database stuff"; after the URL → FastAPI → Postgres three-hop picture, restated in own words: stuff after `?` is extra information, `&` adds more parameters. Asked how anyone knows the name `min_km` (taught: the backend picks it via the function argument name; `/docs` publishes it). Noticed unprompted that plain `/runs` still returned everything and asked why; then explained the default themselves: "we set min_km as 0, and if given extra information we change the val" — correct. 2026-12-21: recalled the idea of `?min_km` but not the term. Reasoned that `?minimum_run` would not work because the function parameter is named `min_km`. 2026-12-22 (evening): asked how to make sure a `plan_id` is always given. After a parallel example, said it should be `plan_id: int` rather than `plan_id: int = 1`, and wrote it that way.
 
 ## python-with-statement
 
@@ -699,11 +699,11 @@
 
 ## related-tables
 
-- status: seed
+- status: practicing
 - depends-on: primary-keys, tables-and-schemas
-- introduced: —
-- last-reviewed: —
-- evidence: —
+- introduced: 2026-12-22
+- last-reviewed: 2026-12-22
+- evidence: Suggested two tables unprompted: one for the list of plans, one for the exercises in each. First version linked them by repeating the plan's name. After being shown that a rename breaks that, said they didn't know, then reasoned that the plan's unique id should identify which plan an exercise belongs to. Asked how `plan_id` got connected and restated it: the plan is added first, then the exercises.
 
 ## http-methods
 
@@ -743,4 +743,20 @@
 - depends-on: tables-and-schemas
 - introduced: 2026-12-22
 - last-reviewed: 2026-12-22
-- evidence: First thought the plan was based on `lifting_sets`. After the split was explained, said that finishing a workout from the plan is what logs a row in `lifting_sets`. Suggested unprompted that the plan needs its own Postgres table.
+- evidence: First thought the plan was based on `lifting_sets`. After the split was explained, said that finishing a workout from the plan is what logs a row in `lifting_sets`. Suggested unprompted that the plan needs its own Postgres table. 2026-12-22 (evening): described the flow unprompted: open Upper 1, see the exercises, press done after one set, and that set gets added to the lifting table. Used that to reason about what the plan table must hold.
+
+## foreign-keys
+
+- status: introduced
+- depends-on: related-tables, primary-keys
+- introduced: 2026-12-22
+- last-reviewed: 2026-12-22
+- evidence: Left `REFERENCES` out at first, then added `REFERENCES plans(id)` correctly from an albums/songs example. Worked out that `plans` has to come before `plan_exercises`. Asked whether `REFERENCES` creates the foreign key by itself, and what a foreign key helps with (explained, not checked). Not tried yet: inserting `plan_id` 99 to see the rejection.
+
+## sql-order-by
+
+- status: introduced
+- depends-on: sql-select
+- introduced: 2026-12-22
+- last-reviewed: 2026-12-22
+- evidence: Used `ORDER BY id` in `/plan_exercises` after being told Postgres promises no order without it. No check yet.

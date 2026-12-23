@@ -12,3 +12,17 @@ CREATE TABLE lifting_sets (
     weight_lbs NUMERIC,
     reps INTEGER
 );
+
+CREATE TABLE plans (
+    id SERIAL PRIMARY KEY,
+    workout_name TEXT
+);
+
+CREATE TABLE plan_exercises ( 
+    id SERIAL PRIMARY KEY,
+    plan_id INTEGER REFERENCES plans(id),
+    exercise TEXT,
+    weight_lbs NUMERIC,
+    sets INTEGER, 
+    reps INTEGER
+);
