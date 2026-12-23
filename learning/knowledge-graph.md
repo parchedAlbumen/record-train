@@ -106,11 +106,11 @@
 
 ## react-components
 
-- status: introduced
+- status: practicing
 - depends-on: vite
 - introduced: 2026-08-27
-- last-reviewed: 2026-08-27
-- evidence: Had `App` explained as a function that returns markup; no independent demonstration yet.
+- last-reviewed: 2026-12-22
+- evidence: Had `App` explained as a function that returns markup; no independent demonstration yet. 2026-12-22: added `<WorkoutPlan />` to `App.tsx` themselves and asked whether any function can be used as a tag (taught: only ones that return something to show).
 
 ## jsx
 
@@ -133,8 +133,8 @@
 - status: introduced
 - depends-on: none
 - introduced: 2026-09-01
-- last-reviewed: 2026-09-01
-- evidence: Had the `Run` type explained (a type describes an object's required shape/fields); no independent demonstration yet.
+- last-reviewed: 2026-12-22
+- evidence: Had the `Run` type explained (a type describes an object's required shape/fields); no independent demonstration yet. 2026-12-22: asked whether state should have a written type (`<boolean>`), and whether `type` is like a struct. Taught: type inference, and types are removed before the code runs.
 
 ## http-requests-and-responses
 
@@ -229,8 +229,8 @@
 - status: practicing
 - depends-on: react-components
 - introduced: 2026-09-01
-- last-reviewed: 2026-12-21
-- evidence: Set `runs` to `[]` correctly on first try. Initially answered `loading`'s starting value backwards (reasoning "hasn't started = false"); after working through the "do we have data yet" vs "are we still waiting" distinction across several exchanges, correctly reasoned to `true` and named the underlying trap (answering an adjacent question, not the one the variable name asks) in their own words. 2026-09-02: distinguished the updater-function form `setCount((c) => c + 1)` (new value built from old) from the plain-value form `setRuns(data)` (value replaced wholesale) and picked the plain form correctly for the fetch. 2026-12-17: named `setRuns` as where the data goes, but self-reported guessing (see fetch). Needs a real retrieval pass in the React refresher. 2026-12-21: guessed correctly, before being told, that `setRuns(data)` updates the state and makes the page update by returning an updated App. Proposed a boolean state starting at `false` for the 5 km filter. First wrote `useState(Boolean)`, then fixed it to `useState(false)` after a hint.
+- last-reviewed: 2026-12-22
+- evidence: Set `runs` to `[]` correctly on first try. Initially answered `loading`'s starting value backwards (reasoning "hasn't started = false"); after working through the "do we have data yet" vs "are we still waiting" distinction across several exchanges, correctly reasoned to `true` and named the underlying trap (answering an adjacent question, not the one the variable name asks) in their own words. 2026-09-02: distinguished the updater-function form `setCount((c) => c + 1)` (new value built from old) from the plain-value form `setRuns(data)` (value replaced wholesale) and picked the plain form correctly for the fetch. 2026-12-17: named `setRuns` as where the data goes, but self-reported guessing (see fetch). Needs a real retrieval pass in the React refresher. 2026-12-21: guessed correctly, before being told, that `setRuns(data)` updates the state and makes the page update by returning an updated App. Proposed a boolean state starting at `false` for the 5 km filter. First wrote `useState(Boolean)`, then fixed it to `useState(false)` after a hint. 2026-12-22: asked why the list is state, and why state variables are `const`; restated it as `set...` making something else be remembered. Predicted that a refresh keeps bench and row (starting values in the code) and loses squat (only in memory).
 
 ## useeffect
 
@@ -261,8 +261,8 @@
 - status: practicing
 - depends-on: jsx, react-state
 - introduced: 2026-09-04
-- last-reviewed: 2026-09-04
-- evidence: Given the `.map()` + `key` skeleton, correctly filled in the `<li>` content using `run.date`/`run.distance_km`/`run.duration_min`; reasoned through why each field needs the `run.` prefix and why quoted separator text outside braces would render literally.
+- last-reviewed: 2026-12-22
+- evidence: Given the `.map()` + `key` skeleton, correctly filled in the `<li>` content using `run.date`/`run.distance_km`/`run.duration_min`; reasoned through why each field needs the `run.` prefix and why quoted separator text outside braces would render literally. 2026-12-22: on review after 3 months, compared `.map` to a for loop and said `run` is just a name for each item; thought it grabs each `<li>` (corrected: it makes them). Asked for a direct explanation, not an analogy. Then wrote the `.map` for exercises correctly, with a `key`. Later asked whether `.map` could add an item, and why ids need to be unique.
 
 ## loading-and-error-states
 
@@ -499,11 +499,11 @@
 
 ## react-forms
 
-- status: seed
+- status: practicing
 - depends-on: react-state
-- introduced: —
-- last-reviewed: —
-- evidence: —
+- introduced: 2026-12-22
+- last-reviewed: 2026-12-22
+- evidence: — 2026-12-22: connected the first text box (`value` + `onChange`) correctly. Reasoned that a box with `value="hello"` always goes back to hello. The other three boxes were written for them and then walked through. Wrote `addExercise` with hints: first pushed the whole array as one item, then fixed it. Adding squat works in the browser.
 
 ## post-requests
 
@@ -579,11 +579,11 @@
 
 ## git-branches
 
-- status: seed
+- status: introduced
 - depends-on: commits
-- introduced: —
-- last-reviewed: —
-- evidence: — (parked 2026-08-27 at the learner's request; comes due in section 5, on that section's feature branch)
+- introduced: 2026-12-22
+- last-reviewed: 2026-12-22
+- evidence: — (parked 2026-08-27 at the learner's request; comes due in section 5, on that section's feature branch) 2026-12-22: asked why not just work in `main`, and when to branch; picked the name `feature/workout-plans` and created the branch with `git switch -c`. Has not committed on it or merged it yet.
 
 ## pull-requests
 
@@ -643,11 +643,11 @@
 
 ## let-vs-const
 
-- status: introduced
+- status: practicing
 - depends-on: typescript-basics
 - introduced: 2026-12-21
-- last-reviewed: 2026-12-21
-- evidence: 2026-12-21: reassigned a `const`, then fixed it with `let` after the rule was explained.
+- last-reviewed: 2026-12-22
+- evidence: 2026-12-21: reassigned a `const`, then fixed it with `let` after the rule was explained. 2026-12-22: asked several times how `const` fits with changing data; concluded in own words that it "only stops us from changing where the pointer is pointing at".
 
 ## memory-vs-disk
 
@@ -712,3 +712,35 @@
 - introduced: —
 - last-reviewed: —
 - evidence: —
+
+## spread-operator
+
+- status: practicing
+- depends-on: let-vs-const
+- introduced: 2026-12-22
+- last-reviewed: 2026-12-22
+- evidence: Asked for the difference between `...exercises` and `exercises`, then used `push(...exercises)` correctly. Their own code comment about it is still worded backwards, so check this again.
+
+## immutable-state-updates
+
+- status: introduced
+- depends-on: react-state, spread-operator
+- introduced: 2026-12-22
+- last-reviewed: 2026-12-22
+- evidence: Told that React compares pointers, so the list has to be a new array. Built a new array and passed it to `setExercises`. No independent check yet.
+
+## closures
+
+- status: introduced
+- depends-on: arrow-function-syntax
+- introduced: 2026-12-22
+- last-reviewed: 2026-12-22
+- evidence: Asked how a function can live inside a function, and whether Python and Go allow it. No check yet.
+
+## plan-vs-log
+
+- status: practicing
+- depends-on: tables-and-schemas
+- introduced: 2026-12-22
+- last-reviewed: 2026-12-22
+- evidence: First thought the plan was based on `lifting_sets`. After the split was explained, said that finishing a workout from the plan is what logs a row in `lifting_sets`. Suggested unprompted that the plan needs its own Postgres table.

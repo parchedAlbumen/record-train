@@ -92,13 +92,15 @@
 
 - [x] Commit the database work
 
-### 5. Workout plans and sessions \[ \] not started
+### 5. Workout plans and sessions \[ \] in progress
 
 **Deliverable:** make your own plan (like "Upper 1"), start a session from it, and log each set as you finish it. **Concepts:** react-forms, post-requests, related-tables, input-validation, git-branches, pull-requests
 
 _Added 2026-12-22, the learner's own feature idea. Plans are made by the user, not built in, so Upper 2 and Lower are just more plans. Sets are logged one at a time and saved right away, with weight and reps filled in from the plan and editable. No "are you sure?" step; an undo button instead. Built for one person: no user accounts._
 
-- [ ] Start a feature branch, then build a plan on the page: type in exercises and see them listed (no backend yet, so a refresh clears it)
+- [x] Start a feature branch, then build a plan on the page: type in exercises and see them listed (no backend yet, so a refresh clears it)
+
+  _Done 2026-12-22 on branch `feature/workout-plans`: `src/WorkoutPlan.tsx` has the form and the list. The plan has no name yet and starts with two hardcoded exercises; ids come from `Date.now()` until Postgres hands them out._
 
 - [ ] Save plans to Postgres, and load them when the page opens
 
