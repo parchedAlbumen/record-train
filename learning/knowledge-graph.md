@@ -696,3 +696,19 @@
 - introduced: —
 - last-reviewed: —
 - evidence: —
+
+## related-tables
+
+- status: seed
+- depends-on: primary-keys, tables-and-schemas
+- introduced: —
+- last-reviewed: —
+- evidence: —
+
+## http-methods
+
+- status: seed
+- depends-on: http-requests-and-responses
+- introduced: —
+- last-reviewed: —
+- evidence: —

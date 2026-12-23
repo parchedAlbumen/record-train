@@ -8,7 +8,7 @@
 - **Database: PostgreSQL** — the boring industry default, deepest docs, free hosted tiers. Rejected SQLite because hosting platforms can wipe files on redeploy and deployment is in the MVP. Runs locally during the build, hosted after deployment.
 - **Database access: raw SQL with parameterized queries, plus** `psql` **in the terminal** — chosen over SQLAlchemy deliberately, because learning SQL is the point and an ORM would hide it. Parameterized queries (never string concatenation) are the standing habit that prevents SQL injection.
 - **Charting: Recharts** — React-native charting, most beginner-friendly in this ecosystem. Low-stakes and swappable.
-- **Hosting: shape locked, providers chosen during section 8** — three homes: a static frontend, a running backend, a hosted database. Providers are deferred because free-tier terms change; the learner will read the limits themselves rather than trust a stale recommendation.
+- **Hosting: shape locked, providers chosen during section 9** — three homes: a static frontend, a running backend, a hosted database. Providers are deferred because free-tier terms change; the learner will read the limits themselves rather than trust a stale recommendation.
 - **Focus: lifting first (changed 2026-12-22)** — the app is now a lifting tracker, and Strava is an optional last section. Accepted cost: OAuth and calling an outside API are only learned if that section gets built.
 - **Chart data: reuse the existing sets endpoint to start** — split into a dedicated chart endpoint only if that gets awkward. A decision to make from evidence rather than up front.
 
@@ -62,9 +62,9 @@
 
 - [x] Commit the frontend fetch work
 
-### 4. Remembering things \[ \] in progress
+### 4. Remembering things \[x\] done
 
-**Deliverable:** runs and lifting sets stored in Postgres locally, surviving restarts, visible in the page. **Concepts:** postgres-setup, psql, tables-and-schemas, sql-select, sql-insert, parameterized-queries, database-connections, env-and-environment-variables
+**Deliverable:** runs and lifting sets stored in Postgres locally, surviving restarts. Runs show on the page; showing the sets moved to sections 5 and 6 (2026-12-22). **Concepts:** postgres-setup, psql, tables-and-schemas, sql-select, sql-insert, parameterized-queries, database-connections, env-and-environment-variables
 
 - [x] Confirm your local Postgres server is running, and create a database for the project
 
@@ -90,39 +90,63 @@
 
   _Done 2026-12-22: `setError(null)` added and tested in the browser; `backend/schema.sql` written and tested on an empty database._
 
-- [ ] Show the lifting sets on the page: a `/sets` endpoint, then a list in `App.tsx`
+- [x] Commit the database work
 
-- [ ] Commit the database work
+### 5. Workout plans and sessions \[ \] not started
 
-### 5. Log your sets from the page \[ \] not started
+**Deliverable:** make your own plan (like "Upper 1"), start a session from it, and log each set as you finish it. **Concepts:** react-forms, post-requests, related-tables, input-validation, git-branches, pull-requests
 
-**Deliverable:** add, fix and delete a lifting set from the page, without typing any SQL. **Concepts:** react-forms, post-requests, input-validation, sql-update-and-delete, git-branches, pull-requests
+_Added 2026-12-22, the learner's own feature idea. Plans are made by the user, not built in, so Upper 2 and Lower are just more plans. Sets are logged one at a time and saved right away, with weight and reps filled in from the plan and editable. No "are you sure?" step; an undo button instead. Built for one person: no user accounts._
 
-_Workflow note: this section runs on its own feature branch off `main`, pushed to GitHub, and merged back with a pull request. (Moved here from the Strava section on 2026-12-22.)_
+- [ ] Start a feature branch, then build a plan on the page: type in exercises and see them listed (no backend yet, so a refresh clears it)
 
-### 6. See your progress \[ \] not started
+- [ ] Save plans to Postgres, and load them when the page opens
+
+- [ ] Current session: pick a plan and see its exercises
+
+- [ ] Log a set to `lifting_sets`, show the sets logged so far, and add undo
+
+- [ ] Cleanup: review this section's code the way a teammate would
+
+- [ ] Commit, and merge the branch with a pull request
+
+### 6. Manage your saved sets \[ \] not started
+
+**Deliverable:** see all your past sets on the page, add one by hand, and fix or delete a wrong one. **Concepts:** sql-update-and-delete, http-methods, list-rendering
+
+_This is the original section 5, kept on purpose. It also takes over "show the lifting sets on the page" from section 4._
+
+### 7. See your progress \[ \] not started
 
 **Deliverable:** pick an exercise and see a chart of its weight over time, your personal record, and what you lifted last time. **Concepts:** recharts, filtering-data, sql-aggregates, computing-derived-values
 
 _Parked (optional, added 2026-09-02): add in-memory response caching to the chart endpoint — a dict of `key → (result, timestamp)` with a TTL check. Learn the expiry-and-invalidation logic; Redis is deferred until there's more than one backend process to share the cache._
 
-### 7. Make it look good \[ \] not started
+### 8. Make it look good \[ \] not started
 
 **Deliverable:** a page that no longer looks bland, on a laptop and on a phone, that the learner can walk someone through. **Concepts:** page-layout, css-variables, responsive-design
 
 _How this section works (added 2026-12-22): HTML and CSS are not a learning goal here. The learner picks the look, the agent writes the styling, and a short walkthrough of what was written follows, so nothing goes in blindly._
 
-### 8. Live on the internet \[ \] not started
+### 9. Live on the internet \[ \] not started
 
 **Deliverable:** the URL open on a phone at the gym, laptop closed, where only you can log in and change your data. **Concepts:** login-and-sessions, hosted-postgres, deploying-a-backend, deploying-a-static-frontend, production-environment-variables, production-vs-development-config, reading-free-tier-limits
 
 _Parked (optional, added 2026-09-02): add a basic in-memory rate limiter to the backend's own endpoints — a dict of `client → (tokens_left, last_refill)` implementing the token-bucket algorithm. Learn the refill math; the distributed (Redis) version waits until there's a real multi-server reason for it._
 
-### 9. Optional: Strava \[ \] not started
+### 10. Optional: Strava \[ \] not started
 
 **Deliverable:** click "Connect Strava," approve it, and real runs appear in the list. **Concepts:** what-is-an-api, api-keys-and-secrets, oauth-flow, access-and-refresh-tokens, calling-an-external-api, storing-tokens-safely, syncing-and-deduplication
 
 _Moved to the end and made optional on 2026-12-22: running has mostly stopped, lifting happens about 3 times a week. Pick this up if running starts again._
+
+## Feature ideas (not scheduled yet)
+
+_Saved 2026-12-22. Add your own here anytime, even rough ones. Each gets a place in the plan when you decide to build it._
+
+- **Rest timer** — starts when you log a set. Fits after section 5, on the session screen.
+- **Volume per muscle group** — see if everything gets trained enough each week. Fits with section 7; needs to know which muscle each exercise works.
+- **Workout calendar** — a grid of the days you trained, like GitHub's green squares. Fits with section 7.
 
 ## Every section ends with a cleanup
 
@@ -130,4 +154,4 @@ _Added 2026-12-22: the last task before each section's final commit is a short r
 
 ## Shape of the journey
 
-Sections 1–3 produce a working shell quickly. 4 and 5 make it usable: sets are stored, then logged from the page. 6 is the payoff: seeing progress. 7 makes it look good. 8 is the part the old Discord bot never had. 9 is a bonus.
+Sections 1–3 produce a working shell quickly. 4 stores the data. 5 is the heart of the app: plan a workout and log it at the gym. 6 fixes mistakes. 7 is the payoff: seeing progress. 8 makes it look good. 9 is the part the old Discord bot never had. 10 is a bonus.
