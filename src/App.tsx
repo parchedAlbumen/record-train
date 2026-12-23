@@ -13,6 +13,7 @@ function App() {
   const [runs, setRuns] = useState<Run[]>([])
   const [error, setError] = useState<string | null>(null) //we want to display that error existed, instead of handling it silently
   const [longOnly, setLongOnly] = useState<boolean>(false)
+  
   useEffect(() => {
     async function loadRuns() {
       try {
