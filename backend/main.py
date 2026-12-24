@@ -5,6 +5,7 @@ from psycopg.rows import dict_row
 from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 
 # loads the .env stuff so that I can grab them using os.environ
 load_dotenv()
@@ -20,6 +21,13 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+class NewExercise(BaseModel):
+    plan_id: int
+    exercise: str
+    weight_lbs: float
+    sets: int
+    reps: int 
 
 @app.get("/")
 def read_root():
@@ -45,3 +53,14 @@ def list_exercises(plan_id: int):
             (plan_id,)
         ).fetchall() 
     return rows
+
+@app.post("/plan_exercises") 
+def add_exercise(new_exercise: NewExercise): 
+    with psycopg.connect(DATABASE_URL, row_factory=dict_row) as conn:
+        row = conn.execute( 
+            "INSERT INTO plan_exercises (plan_id, exercise, weight_lbs, sets, reps) VALUES (%s, %s, %s, %s, %s) RETURNING *", 
+            (new_exercise.plan_id, new_exercise.exercise, new_exercise.weight_lbs, new_exercise.sets, new_exercise.reps)
+        ).fetchone()
+    print(row)
+    return row
+

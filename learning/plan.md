@@ -110,11 +110,17 @@ _Added 2026-12-22, the learner's own feature idea. Plans are made by the user, n
 
     _`plans` and `plan_exercises`, linked by `plan_id`. Upper 1 (10 exercises) and Upper 2 (11) are in local Postgres. `reps` holds one number per exercise instead of a range. `weight_lbs` is 0 for now: the PR will be worked out from `lifting_sets` in section 7, not stored in the plan._
 
-  - [ ] Part 2: load a plan's exercises when the page opens
+  - [x] Part 2: load a plan's exercises when the page opens
 
-    _Backend done and tested: `/plan_exercises?plan_id=1`. **Pick up here:** in `src/WorkoutPlan.tsx`, add a `useEffect` that fetches it, modelled on `loadRuns` in `App.tsx`, and start `exercises` as `[]`. Open question to answer first: which field in the `Exercise` type doesn't match the JSON from the backend, and what will the list show because of it?_
+    _Done 2026-12-23: `loadWorkouts` in `src/WorkoutPlan.tsx` fetches `/plan_exercises?plan_id=1`. Plan 1 is hardcoded until the "pick a plan" task._
 
   - [ ] Part 3: save a plan from the form (the page sends data to the backend for the first time)
+
+    _Code written 2026-12-23: `POST /plan_exercises` works (tested from `/docs`, saved Dips as id 22), and `addExercise` now sends the form to it. **Pick up here:** add an exercise with the form itself, refresh, and check it is still there. Then two small fixes: move the four lines that clear the boxes inside the `try`, so a failed save keeps what was typed, and remove `print(row)` from `main.py`. The form only adds to Upper 1; making a new named plan comes with "pick a plan"._
+
+  - [ ] Part 4: delete an exercise from a plan
+
+    _Added 2026-12-23, the learner's idea: a DELETE endpoint that uses the row's `id`, and a button on the page. Dips (id 22) is there to test it on. This brings DELETE forward from section 6, which will reuse it for sets._
 
 - [ ] Current session: pick a plan and see its exercises
 

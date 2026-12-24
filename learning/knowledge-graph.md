@@ -109,8 +109,8 @@
 - status: practicing
 - depends-on: vite
 - introduced: 2026-08-27
-- last-reviewed: 2026-12-22
-- evidence: Had `App` explained as a function that returns markup; no independent demonstration yet. 2026-12-22: added `<WorkoutPlan />` to `App.tsx` themselves and asked whether any function can be used as a tag (taught: only ones that return something to show).
+- last-reviewed: 2026-12-23
+- evidence: Had `App` explained as a function that returns markup; no independent demonstration yet. 2026-12-22: added `<WorkoutPlan />` to `App.tsx` themselves and asked whether any function can be used as a tag (taught: only ones that return something to show). 2026-12-23: asked whether functions can live outside `WorkoutPlan`, and how to use one from another file. Worked out that a capital letter plus returning JSX makes a component. Props were explained but not used yet.
 
 ## jsx
 
@@ -133,8 +133,8 @@
 - status: introduced
 - depends-on: none
 - introduced: 2026-09-01
-- last-reviewed: 2026-12-22
-- evidence: Had the `Run` type explained (a type describes an object's required shape/fields); no independent demonstration yet. 2026-12-22: asked whether state should have a written type (`<boolean>`), and whether `type` is like a struct. Taught: type inference, and types are removed before the code runs.
+- last-reviewed: 2026-12-23
+- evidence: Had the `Run` type explained (a type describes an object's required shape/fields); no independent demonstration yet. 2026-12-22: asked whether state should have a written type (`<boolean>`), and whether `type` is like a struct. Taught: type inference, and types are removed before the code runs. 2026-12-23: spotted that the type's `name` did not match the backend's `exercise`, and chose to rename the type. Expected the type to match up or assign the data, as Go does. Told that types are removed before the browser runs the code. Check this again.
 
 ## http-requests-and-responses
 
@@ -205,8 +205,8 @@
 - status: practicing
 - depends-on: http-requests-and-responses, react-components
 - introduced: 2026-09-02
-- last-reviewed: 2026-12-17
-- evidence: Wrote the `fetch(...)` call and both `await` lines themselves inside an async helper in `useEffect`; predicted a `runs` request at status 200 returning the array and confirmed it in the browser Network tab. 2026-12-17: recalled the chain fetch → `response.json()` → `setRuns` when asked why the page showed real runs, but said afterwards they were "just guessing" and don't feel they understand `App.tsx`. Asked for a React refresher next session.
+- last-reviewed: 2026-12-23
+- evidence: Wrote the `fetch(...)` call and both `await` lines themselves inside an async helper in `useEffect`; predicted a `runs` request at status 200 returning the array and confirmed it in the browser Network tab. 2026-12-17: recalled the chain fetch → `response.json()` → `setRuns` when asked why the page showed real runs, but said afterwards they were "just guessing" and don't feel they understand `App.tsx`. Asked for a React refresher next session. 2026-12-23: spent a long time on how `setExercises(data)` turns data into `Exercise[]`, and called it a black box. What helped was seeing the value after each line. Ended with: `await response.json()` creates the list of objects. Asked why `response.ok` was only checked on the POST (it belongs on every fetch).
 
 ## async-await
 
@@ -237,8 +237,8 @@
 - status: practicing
 - depends-on: react-state
 - introduced: 2026-09-02
-- last-reviewed: 2026-12-22
-- evidence: Predicted correctly that omitting the dependency array makes the effect run on every render, and reasoned it would loop given a `setRuns` inside; predicted the effect runs once on load and not when the count button is clicked; explained that `useEffect` sits above `return` because JSX is markup and hooks belong in the component's setup. 2026-09-04: after exploring why the fetch helper can't be passed to `useEffect` directly as an `async` function, correctly restated in own words that `useEffect`'s return slot must be `undefined` or a plain cleanup function, and that `async` functions always return a `Promise` instead, which is the actual source of the restriction (not a general ban on async arrow functions). Also reasoned correctly that moving the helper outside the component entirely would break its access to `setRuns` via closure (asked but not yet confirmed by them running it). 2026-12-21: recalled that `[]` means the effect runs once at page start, but said that was all they remembered and did not know what else to use it for. After the "reach something outside React" explanation, put `[longOnly]` in the brackets correctly and explained that flipping `longOnly` sets the effect off because it is the watched value. 2026-12-22: asked how `loadRuns` can be created and called inside the effect, and whether the outer function could be async. After several explanations, restated it: a function you define has to be called, while commands written directly inside just run. Said the try/catch part is easy but the useEffect syntax is hard to read.
+- last-reviewed: 2026-12-23
+- evidence: Predicted correctly that omitting the dependency array makes the effect run on every render, and reasoned it would loop given a `setRuns` inside; predicted the effect runs once on load and not when the count button is clicked; explained that `useEffect` sits above `return` because JSX is markup and hooks belong in the component's setup. 2026-09-04: after exploring why the fetch helper can't be passed to `useEffect` directly as an `async` function, correctly restated in own words that `useEffect`'s return slot must be `undefined` or a plain cleanup function, and that `async` functions always return a `Promise` instead, which is the actual source of the restriction (not a general ban on async arrow functions). Also reasoned correctly that moving the helper outside the component entirely would break its access to `setRuns` via closure (asked but not yet confirmed by them running it). 2026-12-21: recalled that `[]` means the effect runs once at page start, but said that was all they remembered and did not know what else to use it for. After the "reach something outside React" explanation, put `[longOnly]` in the brackets correctly and explained that flipping `longOnly` sets the effect off because it is the watched value. 2026-12-22: asked how `loadRuns` can be created and called inside the effect, and whether the outer function could be async. After several explanations, restated it: a function you define has to be called, while commands written directly inside just run. Said the try/catch part is easy but the useEffect syntax is hard to read. 2026-12-23: wrote `loadWorkouts` in `WorkoutPlan.tsx` with `loadRuns` as the model, no mistakes. Said the type of the parameter is why a whole function goes inside `useEffect`.
 
 ## callbacks
 
@@ -333,8 +333,8 @@
 - status: practicing
 - depends-on: tables-and-schemas
 - introduced: 2026-10-28
-- last-reviewed: 2026-12-22
-- evidence: First attempt omitted both the column list and the `VALUES` parentheses (had read the column list as a placeholder); after comparing against the template, explained in own words that the column list tells Postgres which value goes in which column. Then wrote a working single-row insert and a two-row `VALUES (...), (...)` insert; correctly read `INSERT 0 2` as two rows inserted (the 0 is a legacy field). 2026-12-17: after the break, didn't recall where the 4 existing rows came from or how to insert multiple rows; asked if one statement on two lines must be run "at once" (taught: `;` ends a statement). Asked unprompted for a "today" keyword (taught `CURRENT_DATE`, unquoted) and wrote a single-row insert with it; asked what `INSERT 0 1` meant; then wrote a working two-row insert from the template. Skipped the id predictions both times. 2026-12-22: asked how to look up a table's columns before writing an INSERT; inserted three lifting sets themselves.
+- last-reviewed: 2026-12-23
+- evidence: First attempt omitted both the column list and the `VALUES` parentheses (had read the column list as a placeholder); after comparing against the template, explained in own words that the column list tells Postgres which value goes in which column. Then wrote a working single-row insert and a two-row `VALUES (...), (...)` insert; correctly read `INSERT 0 2` as two rows inserted (the 0 is a legacy field). 2026-12-17: after the break, didn't recall where the 4 existing rows came from or how to insert multiple rows; asked if one statement on two lines must be run "at once" (taught: `;` ends a statement). Asked unprompted for a "today" keyword (taught `CURRENT_DATE`, unquoted) and wrote a single-row insert with it; asked what `INSERT 0 1` meant; then wrote a working two-row insert from the template. Skipped the id predictions both times. 2026-12-22: asked how to look up a table's columns before writing an INSERT; inserted three lifting sets themselves. 2026-12-23: wrote the `INSERT` in `add_exercise` with five `%s` and the values in the right order. Asked what `RETURNING *` gives back and why the row is returned; said the id is needed to know which row to delete.
 
 ## sql-quoting
 
@@ -502,24 +502,24 @@
 - status: practicing
 - depends-on: react-state
 - introduced: 2026-12-22
-- last-reviewed: 2026-12-22
-- evidence: — 2026-12-22: connected the first text box (`value` + `onChange`) correctly. Reasoned that a box with `value="hello"` always goes back to hello. The other three boxes were written for them and then walked through. Wrote `addExercise` with hints: first pushed the whole array as one item, then fixed it. Adding squat works in the browser.
+- last-reviewed: 2026-12-23
+- evidence: — 2026-12-22: connected the first text box (`value` + `onChange`) correctly. Reasoned that a box with `value="hello"` always goes back to hello. The other three boxes were written for them and then walked through. Wrote `addExercise` with hints: first pushed the whole array as one item, then fixed it. Adding squat works in the browser. 2026-12-23: wrote the lines that clear the boxes, and explained that the boxes show state through `<input>` and `onChange`, so they need a reset after adding.
 
 ## post-requests
 
-- status: seed
+- status: practicing
 - depends-on: fetch, endpoints-and-routes
-- introduced: —
-- last-reviewed: —
-- evidence: —
+- introduced: 2026-12-23
+- last-reviewed: 2026-12-23
+- evidence: Tested their POST endpoint from `/docs` and said a refresh would not show Dips yet, because nothing had been sent to the database. Later added the `INSERT` and saw Dips on the page after a refresh. Wrote the page side (`method`, `headers`, `body`) from a songs example. Said the body is the new exercise, and the headers tell the backend how to handle it.
 
 ## input-validation
 
 - status: introduced
 - depends-on: post-requests
 - introduced: 2026-12-21
-- last-reviewed: 2026-12-21
-- evidence: — 2026-12-21: connected `min_km: float` to rejecting a value that is not a number, and said starting from that would have made the `%s` explanation easier.
+- last-reviewed: 2026-12-23
+- evidence: — 2026-12-21: connected `min_km: float` to rejecting a value that is not a number, and said starting from that would have made the `%s` explanation easier. 2026-12-23: compared Pydantic's `BaseModel` to unmarshalling in Go. A wrong type or missing field gives a 422 before the function runs (explained).
 
 ## computing-derived-values
 
@@ -707,19 +707,19 @@
 
 ## http-methods
 
-- status: seed
+- status: introduced
 - depends-on: http-requests-and-responses
-- introduced: —
-- last-reviewed: —
-- evidence: —
+- introduced: 2026-12-23
+- last-reviewed: 2026-12-23
+- evidence: Asked how a GET and a POST can share the same path (explained: the method is matched too). Asked whether "method" means GET and POST. Wants to build DELETE next.
 
 ## spread-operator
 
 - status: practicing
 - depends-on: let-vs-const
 - introduced: 2026-12-22
-- last-reviewed: 2026-12-22
-- evidence: Asked for the difference between `...exercises` and `exercises`, then used `push(...exercises)` correctly. Their own code comment about it is still worded backwards, so check this again.
+- last-reviewed: 2026-12-23
+- evidence: Asked for the difference between `...exercises` and `exercises`, then used `push(...exercises)` correctly. Their own code comment about it is still worded backwards, so check this again. 2026-12-23: wrote out that `new_list = [...exercises, data]` followed by `setExercises(new_list)` is the same as the one-line version. Still said that `...` unpacks into a list; corrected (it takes items out, `[]` makes the list). Check again.
 
 ## immutable-state-updates
 
@@ -760,3 +760,11 @@
 - introduced: 2026-12-22
 - last-reviewed: 2026-12-22
 - evidence: Used `ORDER BY id` in `/plan_exercises` after being told Postgres promises no order without it. No check yet.
+
+## pydantic-models
+
+- status: practicing
+- depends-on: fastapi-basics, json, input-validation
+- introduced: 2026-12-23
+- last-reviewed: 2026-12-23
+- evidence: Chose exercise, weight, sets and reps as fields and left out `id`; was unsure about `plan_id` (explained). Wrote `NewExercise` with correct types. Asked what `(BaseModel)` does, then restated it: `NewExercise` inherits the code that reads the notes and fills in the fields.

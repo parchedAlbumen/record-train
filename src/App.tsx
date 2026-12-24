@@ -19,6 +19,7 @@ function App() {
       try {
         let min_km = longOnly ? 5 : 0
         const response = await fetch(`http://localhost:8000/runs?min_km=${min_km}`)
+        if (!response.ok) throw new Error("load failed")
         const data = await response.json()
         setError(null)
         setRuns(data)

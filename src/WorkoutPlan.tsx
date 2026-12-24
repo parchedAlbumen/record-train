@@ -20,6 +20,7 @@ function WorkoutPlan() {
     async function loadWorkouts() {
       try {
         const response = await fetch("http://localhost:8000/plan_exercises?plan_id=1")
+        if (!response.ok) throw new Error("load failed")
         const data = await response.json()
         setError(null)
         setExercises(data)
@@ -30,18 +31,27 @@ function WorkoutPlan() {
     loadWorkouts()
   }, [])
  
-  function addExercise(e: React.SubmitEvent) {
+  async function addExercise(e: React.SubmitEvent) {
     e.preventDefault();
-    const newList = []  
-    newList.push(...exercises) // ... adds everything as a list, if exercise then its a list inside a list 
-    newList.push({id: Date.now(), exercise: name, sets: Number(sets), weight_lbs: Number(weight), reps: Number(reps)})
-    setExercises(newList)
+    try {
+      const response = await fetch("http://localhost:8000/plan_exercises", {
+        method: "POST",
+        headers: { "Content-Type": "application/json"},
+        body: JSON.stringify({plan_id: 1, exercise: name, sets: Number(sets), weight_lbs: Number(weight), reps: Number(reps)})
+      })
+      // error check if response actually worked 
+      if (!response.ok) throw new Error("save failed")
+      const data = await response.json() 
+      setError(null)
+      setExercises([...exercises, data]) // why add [] 
+    } catch {
+      setError("failed to save exercise")
+    }
 
-    // to reset the stuff so we can add new workout
-    setName('');
-    setSets('');
-    setWeight('');
-    setReps('');
+    setName('') 
+    setSets('')
+    setReps('')
+    setWeight('')
   }
 
   return (
