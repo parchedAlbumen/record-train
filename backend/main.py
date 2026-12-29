@@ -61,6 +61,19 @@ def add_exercise(new_exercise: NewExercise):
             "INSERT INTO plan_exercises (plan_id, exercise, weight_lbs, sets, reps) VALUES (%s, %s, %s, %s, %s) RETURNING *", 
             (new_exercise.plan_id, new_exercise.exercise, new_exercise.weight_lbs, new_exercise.sets, new_exercise.reps)
         ).fetchone()
-    print(row)
     return row
 
+@app.delete("/plan_exercises/{exercise_id}")
+def delete_exercise(exercise_id: int):
+    with psycopg.connect(DATABASE_URL) as conn:
+        # we are just deleting, so no need in grabbing a row
+        conn.execute("DELETE FROM plan_exercises WHERE id = %s", (exercise_id,))
+    return {"deleted": exercise_id}
+
+@app.get("/plans")
+def list_plans():
+    with psycopg.connect(DATABASE_URL, row_factory=dict_row) as conn:
+        rows = conn.execute(
+            "SELECT * FROM plans ORDER BY id"
+        ).fetchall() 
+    return rows

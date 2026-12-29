@@ -102,7 +102,7 @@ _Added 2026-12-22, the learner's own feature idea. Plans are made by the user, n
 
   _Done 2026-12-22 on branch `feature/workout-plans`: `src/WorkoutPlan.tsx` has the form and the list. The plan has no name yet and starts with two hardcoded exercises; ids come from `Date.now()` until Postgres hands them out._
 
-- [ ] Save plans to Postgres, and load them when the page opens
+- [x] Save plans to Postgres, and load them when the page opens
 
   _Split into three parts on 2026-12-22:_
 
@@ -114,19 +114,29 @@ _Added 2026-12-22, the learner's own feature idea. Plans are made by the user, n
 
     _Done 2026-12-23: `loadWorkouts` in `src/WorkoutPlan.tsx` fetches `/plan_exercises?plan_id=1`. Plan 1 is hardcoded until the "pick a plan" task._
 
-  - [ ] Part 3: save a plan from the form (the page sends data to the backend for the first time)
+  - [x] Part 3: save a plan from the form (the page sends data to the backend for the first time)
 
-    _Code written 2026-12-23: `POST /plan_exercises` works (tested from `/docs`, saved Dips as id 22), and `addExercise` now sends the form to it. **Pick up here:** add an exercise with the form itself, refresh, and check it is still there. Then two small fixes: move the four lines that clear the boxes inside the `try`, so a failed save keeps what was typed, and remove `print(row)` from `main.py`. The form only adds to Upper 1; making a new named plan comes with "pick a plan"._
+    _Done 2026-12-28: `addExercise` sends the form to `POST /plan_exercises`, and the exercise is still there after a refresh. It only adds to Upper 1 for now._
 
-  - [ ] Part 4: delete an exercise from a plan
+  - [x] Part 4: delete an exercise from a plan
 
-    _Added 2026-12-23, the learner's idea: a DELETE endpoint that uses the row's `id`, and a button on the page. Dips (id 22) is there to test it on. This brings DELETE forward from section 6, which will reuse it for sets._
+    _Done 2026-12-28, the learner's idea: `DELETE /plan_exercises/{exercise_id}` and a Delete button on each exercise. Section 6 will reuse this for sets._
 
-- [ ] Current session: pick a plan and see its exercises
+- [x] Current session: pick a plan and see its exercises
+
+  _Done 2026-12-28: `GET /plans`, one button per plan, and `selectedPlanId` in `src/WorkoutPlan.tsx`. New exercises are saved to the plan that is picked._
 
 - [ ] Log a set to `lifting_sets`, show the sets logged so far, and add undo
 
+  _**Pick up here.**_
+
+- [ ] Make a new named plan from the page
+
+  _Added 2026-12-28: the section's deliverable needs it, and plans can only be added with `psql` for now._
+
 - [ ] Cleanup: review this section's code the way a teammate would
+
+  _Found so far (2026-12-28): in `deleteExercise`, `setError("")` should be `setError(null)`; loading the plans and loading the exercises share one `error`, so one can erase the other's message (give each its own); `selectedPlanId` starts at a hardcoded 1; unused `err` in both `catch` blocks; `let min_km` in `App.tsx` should be `const`; deleting an id that doesn't exist still answers "deleted" (should be a 404)._
 
 - [ ] Commit, and merge the branch with a pull request
 
