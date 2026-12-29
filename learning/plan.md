@@ -134,13 +134,13 @@ _Added 2026-12-22, the learner's own feature idea. Plans are made by the user, n
 
     _Done 2026-12-29: `NewSet` and `POST /lifting_sets` in `backend/main.py`. Postgres fills in the date with `CURRENT_DATE`. The test row "lebron james" is still in the table; use it to test undo in Part 5._
 
-  - [ ] Part 2: split the page into screens: home, edit plans, do workout
+  - [x] Part 2: split the page into screens: home, edit plans, do workout
 
-    _**Pick up here.**_
-
-    _A `screen` state in `App.tsx`, no router. "Do workout" gets its own component file._
+    _Done 2026-12-29: a `screen` state in `App.tsx`, no router. The workout screen is `src/LogWorkout.tsx`, only a heading for now. Leaving a screen resets its state, so the picked plan goes back to Upper 1._
 
   - [ ] Part 3: log a set from the "do workout" screen, with weight and reps filled in from the plan
+
+    _**Pick up here.**_
 
     _Turn the button off while a set is saving, so a double tap doesn't save it twice._
 
@@ -154,7 +154,7 @@ _Added 2026-12-22, the learner's own feature idea. Plans are made by the user, n
 
 - [ ] Cleanup: review this section's code the way a teammate would
 
-  _Found so far (2026-12-28): in `deleteExercise`, `setError("")` should be `setError(null)`; loading the plans and loading the exercises share one `error`, so one can erase the other's message (give each its own); `selectedPlanId` starts at a hardcoded 1; unused `err` in both `catch` blocks; `let min_km` in `App.tsx` should be `const`; deleting an id that doesn't exist still answers "deleted" (should be a 404)._
+  _Found so far (2026-12-28): in `deleteExercise`, `setError("")` should be `setError(null)`; loading the plans and loading the exercises share one `error`, so one can erase the other's message (give each its own); `selectedPlanId` starts at a hardcoded 1; unused `err` in both `catch` blocks; `let min_km` in `App.tsx` should be `const`; deleting an id that doesn't exist still answers "deleted" (should be a 404). Added 2026-12-29: the runs list shows on every screen; decide where it belongs._
 
 - [ ] Commit, and merge the branch with a pull request
 

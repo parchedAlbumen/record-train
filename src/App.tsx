@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import WorkoutPlan from './WorkoutPlan'
+import LogWorkout from './LogWorkout'
 
 type Run = {
   id: number
@@ -13,6 +14,7 @@ function App() {
   const [runs, setRuns] = useState<Run[]>([])
   const [error, setError] = useState<string | null>(null) //we want to display that error existed, instead of handling it silently
   const [longOnly, setLongOnly] = useState<boolean>(false)
+  const [screen, setScreen] = useState<'home' | 'edit' | 'workout'> ('home')
   
   useEffect(() => {
     async function loadRuns() {
@@ -33,7 +35,17 @@ function App() {
   return (
     <>
       <h1>hello chatty chat </h1>
-      <WorkoutPlan />
+      {screen === 'home' && (
+        <>
+          <button type="button" onClick={() => setScreen('edit')}>edit workout</button>
+          <button type="button" onClick={() => setScreen('workout')}>start workout</button>
+        </>
+      )}
+      
+      {screen !== 'home' && <button type="button" onClick={() => setScreen('home')}>go back to home</button>}
+
+      {screen === 'edit' && <WorkoutPlan />}
+      {screen === 'workout' && <LogWorkout />}
 
       <section id="runs">
         <h2>Your runs</h2>

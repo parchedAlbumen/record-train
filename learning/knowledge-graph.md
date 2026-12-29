@@ -109,8 +109,8 @@
 - status: practicing
 - depends-on: vite
 - introduced: 2026-08-27
-- last-reviewed: 2026-12-23
-- evidence: Had `App` explained as a function that returns markup; no independent demonstration yet. 2026-12-22: added `<WorkoutPlan />` to `App.tsx` themselves and asked whether any function can be used as a tag (taught: only ones that return something to show). 2026-12-23: asked whether functions can live outside `WorkoutPlan`, and how to use one from another file. Worked out that a capital letter plus returning JSX makes a component. Props were explained but not used yet.
+- last-reviewed: 2026-12-29
+- evidence: Had `App` explained as a function that returns markup; no independent demonstration yet. 2026-12-22: added `<WorkoutPlan />` to `App.tsx` themselves and asked whether any function can be used as a tag (taught: only ones that return something to show). 2026-12-23: asked whether functions can live outside `WorkoutPlan`, and how to use one from another file. Worked out that a capital letter plus returning JSX makes a component. Props were explained but not used yet. 2026-12-29: wrote `LogWorkout.tsx` and connected it in `App.tsx` with only a pointer to two existing lines. Asked when to use `<X />` and when `<X>...</X>` (explained).
 
 ## jsx
 
@@ -133,8 +133,8 @@
 - status: introduced
 - depends-on: none
 - introduced: 2026-09-01
-- last-reviewed: 2026-12-28
-- evidence: Had the `Run` type explained (a type describes an object's required shape/fields); no independent demonstration yet. 2026-12-22: asked whether state should have a written type (`<boolean>`), and whether `type` is like a struct. Taught: type inference, and types are removed before the code runs. 2026-12-23: spotted that the type's `name` did not match the backend's `exercise`, and chose to rename the type. Expected the type to match up or assign the data, as Go does. Told that types are removed before the browser runs the code. Check this again. 2026-12-28: first typed the plan as `name` while the backend sends `workout_name`. Asked whether matching names is how the data gets set up; explained again that the type only describes the data. Same mix-up as 2026-12-23, so check it again.
+- last-reviewed: 2026-12-29
+- evidence: Had the `Run` type explained (a type describes an object's required shape/fields); no independent demonstration yet. 2026-12-22: asked whether state should have a written type (`<boolean>`), and whether `type` is like a struct. Taught: type inference, and types are removed before the code runs. 2026-12-23: spotted that the type's `name` did not match the backend's `exercise`, and chose to rename the type. Expected the type to match up or assign the data, as Go does. Told that types are removed before the browser runs the code. Check this again. 2026-12-28: first typed the plan as `name` while the backend sends `workout_name`. Asked whether matching names is how the data gets set up; explained again that the type only describes the data. Same mix-up as 2026-12-23, so check it again. 2026-12-29: asked whether the types force the value to be one of the three texts. Explained again that types are only checked while writing code.
 
 ## http-requests-and-responses
 
@@ -253,8 +253,8 @@
 - status: practicing
 - depends-on: none
 - introduced: 2026-09-02
-- last-reviewed: 2026-12-28
-- evidence: Named the left of `=>` as parameters and the right as the returned result; understood that a braced body needs an explicit `return` while a bare expression is returned implicitly. 2026-12-28: asked why `.map` used `=> (...)` and not `=> {...}`. Thought only `{}` makes a real function; corrected. Re-taught, not checked.
+- last-reviewed: 2026-12-29
+- evidence: Named the left of `=>` as parameters and the right as the returned result; understood that a braced body needs an explicit `return` while a bare expression is returned implicitly. 2026-12-28: asked why `.map` used `=> (...)` and not `=> {...}`. Thought only `{}` makes a real function; corrected. Re-taught, not checked. 2026-12-29: thought the `()` is what returns the value. After several examples: `()` is for neatness, and `{}` is similar with extra steps. Check again.
 
 ## list-rendering
 
@@ -285,8 +285,8 @@
 - status: practicing
 - depends-on: arrow-function-syntax
 - introduced: 2026-09-04
-- last-reviewed: 2026-12-22
-- evidence: Correctly reasoned that `a && b` stops immediately without evaluating `b` when `a` is falsy, and evaluates/returns `b` when `a` is truthy. Initially said the falsy branch becomes literal `false`; corrected after a nudge to see `&&` returns the original value (`null`), not a converted boolean. 2026-12-22: read `{error && <p>...}` correctly but did not get why it works; after the explanation, predicted `{error && <p>hi</p>}` shows "hi".
+- last-reviewed: 2026-12-29
+- evidence: Correctly reasoned that `a && b` stops immediately without evaluating `b` when `a` is falsy, and evaluates/returns `b` when `a` is truthy. Initially said the falsy branch becomes literal `false`; corrected after a nudge to see `&&` returns the original value (`null`), not a converted boolean. 2026-12-22: read `{error && <p>...}` correctly but did not get why it works; after the explanation, predicted `{error && <p>hi</p>}` shows "hi". 2026-12-29: from memory after a week: nothing shows when `error` is `null`, because both sides of `&&` have to be true. Then used it for three screens. Put the back button inside the `'edit'` condition first; moved it to its own `screen !== 'home'` line after the two conditions were compared in a table.
 
 ## postgres-setup
 
@@ -638,8 +638,8 @@
 - status: practicing
 - depends-on: arrow-function-syntax, react-state
 - introduced: 2026-12-21
-- last-reviewed: 2026-12-21
-- evidence: 2026-12-21: asked how to read `onClick={() => ...}`, then wrote a working toggle button with `setLongOnly(!longOnly)` after a parallel example. Restated that braces inside JSX mean "this is JavaScript".
+- last-reviewed: 2026-12-29
+- evidence: 2026-12-21: asked how to read `onClick={() => ...}`, then wrote a working toggle button with `setLongOnly(!longOnly)` after a parallel example. Restated that braces inside JSX mean "this is JavaScript". 2026-12-29: wrote three buttons that call `setScreen(...)` correctly.
 
 ## let-vs-const
 
@@ -816,3 +816,35 @@
 - introduced: —
 - last-reviewed: —
 - evidence: — (2026-12-29: asked why the back button won't move between screens, and suggested remembering the previous URL in a variable. Comes due in section 8 if they choose to add a router.)
+
+## string-literal-types
+
+- status: practicing
+- depends-on: typescript-basics
+- introduced: 2026-12-29
+- last-reviewed: 2026-12-29
+- evidence: Wrote `useState<'home' | 'edit' | 'workout'>('home')` from a music app example. Questioned why a string can be a type, then worked out unprompted that `<2>` is a number type that only allows 2.
+
+## jsx-fragments
+
+- status: practicing
+- depends-on: jsx
+- introduced: 2026-12-29
+- last-reviewed: 2026-12-29
+- evidence: Wrapped two buttons in `<>...</>` from an example. Later put two elements side by side, got "JSX expressions must have one parent element", and fixed it with `<>` themselves.
+
+## component-unmounting
+
+- status: practicing
+- depends-on: react-state, short-circuit-conditional-rendering
+- introduced: 2026-12-29
+- last-reviewed: 2026-12-29
+- evidence: Predicted that the plan goes back to Upper 1 after leaving the edit screen, because switching screens resets the state; said it was a feeling and wasn't sure why. The reason, and why state in `App` survives, was explained.
+
+## exports-and-imports
+
+- status: introduced
+- depends-on: react-components
+- introduced: 2026-12-29
+- last-reviewed: 2026-12-29
+- evidence: Exported and imported `LogWorkout` correctly, then asked what `export default` does (explained). No check yet.
