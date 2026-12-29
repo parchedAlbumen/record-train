@@ -128,7 +128,25 @@ _Added 2026-12-22, the learner's own feature idea. Plans are made by the user, n
 
 - [ ] Log a set to `lifting_sets`, show the sets logged so far, and add undo
 
-  _**Pick up here.**_
+  _Split into parts on 2026-12-29. Part 2 is the learner's idea: the page was getting crowded._
+
+  - [x] Part 1: the backend saves one finished set, tested from `/docs`
+
+    _Done 2026-12-29: `NewSet` and `POST /lifting_sets` in `backend/main.py`. Postgres fills in the date with `CURRENT_DATE`. The test row "lebron james" is still in the table; use it to test undo in Part 5._
+
+  - [ ] Part 2: split the page into screens: home, edit plans, do workout
+
+    _**Pick up here.**_
+
+    _A `screen` state in `App.tsx`, no router. "Do workout" gets its own component file._
+
+  - [ ] Part 3: log a set from the "do workout" screen, with weight and reps filled in from the plan
+
+    _Turn the button off while a set is saving, so a double tap doesn't save it twice._
+
+  - [ ] Part 4: show the sets logged today
+
+  - [ ] Part 5: undo a set logged by mistake
 
 - [ ] Make a new named plan from the page
 
@@ -158,11 +176,15 @@ _Parked (optional, added 2026-09-02): add in-memory response caching to the char
 
 _How this section works (added 2026-12-22): HTML and CSS are not a learning goal here. The learner picks the look, the agent writes the styling, and a short walkthrough of what was written follows, so nothing goes in blindly._
 
+_Parked (optional, saved 2026-12-29 at the learner's request): add a router library, so each screen gets its own URL and the browser's back button and refresh work. The locked decisions say "no router", so decide this at the start of the section, before using the app on a phone._
+
 ### 9. Live on the internet \[ \] not started
 
 **Deliverable:** the URL open on a phone at the gym, laptop closed, where only you can log in and change your data. **Concepts:** login-and-sessions, hosted-postgres, deploying-a-backend, deploying-a-static-frontend, production-environment-variables, production-vs-development-config, reading-free-tier-limits
 
 _Parked (optional, added 2026-09-02): add a basic in-memory rate limiter to the backend's own endpoints — a dict of `client → (tokens_left, last_refill)` implementing the token-bucket algorithm. Learn the refill math; the distributed (Redis) version waits until there's a real multi-server reason for it._
+
+_Check here (added 2026-12-29): `CURRENT_DATE` uses the database's time zone. A hosted database is often set to UTC, so an evening workout could be saved with tomorrow's date._
 
 ### 10. Optional: Strava \[ \] not started
 

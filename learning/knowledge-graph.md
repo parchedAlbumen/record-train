@@ -317,8 +317,8 @@
 - status: practicing
 - depends-on: tables-and-schemas
 - introduced: 2026-09-27
-- last-reviewed: 2026-12-22
-- evidence: After `SERIAL PRIMARY KEY` was explained, correctly predicted that deleting row 2 of (1,2,3) and inserting a new row would yield ids 1,3,4 — no backfill, no reuse. 2026-10-28: reasoned from the name that `runs_id_seq` hands out ids to new rows (said "append"; refined to "next unused number"); predicted the first row's id as "0 or 1", then committed to 1 for the read-back — correct; predicted 2 and 3 for a two-row insert — correct. 2026-12-22: on review after 8 weeks, misread the question at first (one row for all three sets); once shown three identical rows, reasoned that they cannot be told apart and "we would need a unique identification". The term "primary key" was supplied.
+- last-reviewed: 2026-12-29
+- evidence: After `SERIAL PRIMARY KEY` was explained, correctly predicted that deleting row 2 of (1,2,3) and inserting a new row would yield ids 1,3,4 — no backfill, no reuse. 2026-10-28: reasoned from the name that `runs_id_seq` hands out ids to new rows (said "append"; refined to "next unused number"); predicted the first row's id as "0 or 1", then committed to 1 for the read-back — correct; predicted 2 and 3 for a two-row insert — correct. 2026-12-22: on review after 8 weeks, misread the question at first (one row for all three sets); once shown three identical rows, reasoned that they cannot be told apart and "we would need a unique identification". The term "primary key" was supplied. 2026-12-29: said the page doesn't need to send `id`, because the primary key column fills it in.
 
 ## sql-select
 
@@ -333,8 +333,8 @@
 - status: practicing
 - depends-on: tables-and-schemas
 - introduced: 2026-10-28
-- last-reviewed: 2026-12-23
-- evidence: First attempt omitted both the column list and the `VALUES` parentheses (had read the column list as a placeholder); after comparing against the template, explained in own words that the column list tells Postgres which value goes in which column. Then wrote a working single-row insert and a two-row `VALUES (...), (...)` insert; correctly read `INSERT 0 2` as two rows inserted (the 0 is a legacy field). 2026-12-17: after the break, didn't recall where the 4 existing rows came from or how to insert multiple rows; asked if one statement on two lines must be run "at once" (taught: `;` ends a statement). Asked unprompted for a "today" keyword (taught `CURRENT_DATE`, unquoted) and wrote a single-row insert with it; asked what `INSERT 0 1` meant; then wrote a working two-row insert from the template. Skipped the id predictions both times. 2026-12-22: asked how to look up a table's columns before writing an INSERT; inserted three lifting sets themselves. 2026-12-23: wrote the `INSERT` in `add_exercise` with five `%s` and the values in the right order. Asked what `RETURNING *` gives back and why the row is returned; said the id is needed to know which row to delete.
+- last-reviewed: 2026-12-29
+- evidence: First attempt omitted both the column list and the `VALUES` parentheses (had read the column list as a placeholder); after comparing against the template, explained in own words that the column list tells Postgres which value goes in which column. Then wrote a working single-row insert and a two-row `VALUES (...), (...)` insert; correctly read `INSERT 0 2` as two rows inserted (the 0 is a legacy field). 2026-12-17: after the break, didn't recall where the 4 existing rows came from or how to insert multiple rows; asked if one statement on two lines must be run "at once" (taught: `;` ends a statement). Asked unprompted for a "today" keyword (taught `CURRENT_DATE`, unquoted) and wrote a single-row insert with it; asked what `INSERT 0 1` meant; then wrote a working two-row insert from the template. Skipped the id predictions both times. 2026-12-22: asked how to look up a table's columns before writing an INSERT; inserted three lifting sets themselves. 2026-12-23: wrote the `INSERT` in `add_exercise` with five `%s` and the values in the right order. Asked what `RETURNING *` gives back and why the row is returned; said the id is needed to know which row to delete. 2026-12-29: wrote the `lifting_sets` insert correctly: four columns, `CURRENT_DATE`, three `%s`, values in the right order.
 
 ## sql-quoting
 
@@ -414,8 +414,8 @@
 - status: introduced
 - depends-on: none
 - introduced: 2026-12-17
-- last-reviewed: 2026-12-18
-- evidence: Asked whether `{}` was a tuple. Taught: dict = name/value pairs (like a JS object), tuple = positional; psycopg rows are tuples by default, dicts with `dict_row`. No check yet. 2026-12-18: met the one-item tuple `(min_km,)`; read the trailing comma as "an empty value". Taught: the comma makes the tuple, `(5)` is just 5. Not yet demonstrated.
+- last-reviewed: 2026-12-29
+- evidence: Asked whether `{}` was a tuple. Taught: dict = name/value pairs (like a JS object), tuple = positional; psycopg rows are tuples by default, dicts with `dict_row`. No check yet. 2026-12-18: met the one-item tuple `(min_km,)`; read the trailing comma as "an empty value". Taught: the comma makes the tuple, `(5)` is just 5. Not yet demonstrated. 2026-12-29: asked why `(a, b)` has no extra comma when `(a,)` does (explained), then wrote a three-value tuple correctly.
 
 ## env-and-environment-variables
 
@@ -510,8 +510,8 @@
 - status: practicing
 - depends-on: fetch, endpoints-and-routes
 - introduced: 2026-12-23
-- last-reviewed: 2026-12-28
-- evidence: Tested their POST endpoint from `/docs` and said a refresh would not show Dips yet, because nothing had been sent to the database. Later added the `INSERT` and saw Dips on the page after a refresh. Wrote the page side (`method`, `headers`, `body`) from a songs example. Said the body is the new exercise, and the headers tell the backend how to handle it. 2026-12-28: from memory after five days: Add sends the info in the body to the backend, which saves it to the database. Tested the form: the new exercise was still there after a refresh.
+- last-reviewed: 2026-12-29
+- evidence: Tested their POST endpoint from `/docs` and said a refresh would not show Dips yet, because nothing had been sent to the database. Later added the `INSERT` and saw Dips on the page after a refresh. Wrote the page side (`method`, `headers`, `body`) from a songs example. Said the body is the new exercise, and the headers tell the backend how to handle it. 2026-12-28: from memory after five days: Add sends the info in the body to the backend, which saves it to the database. Tested the form: the new exercise was still there after a refresh. 2026-12-29: wrote `POST /lifting_sets` using their own `add_exercise` as a guide, and tested it from `/docs`; the row was in the table.
 
 ## input-validation
 
@@ -710,8 +710,8 @@
 - status: practicing
 - depends-on: http-requests-and-responses
 - introduced: 2026-12-23
-- last-reviewed: 2026-12-28
-- evidence: Asked how a GET and a POST can share the same path (explained: the method is matched too). Asked whether "method" means GET and POST. Wants to build DELETE next. 2026-12-28: wrote a `@app.delete` endpoint and called it from the page with `method: "DELETE"`.
+- last-reviewed: 2026-12-29
+- evidence: Asked how a GET and a POST can share the same path (explained: the method is matched too). Asked whether "method" means GET and POST. Wants to build DELETE next. 2026-12-28: wrote a `@app.delete` endpoint and called it from the page with `method: "DELETE"`. 2026-12-29: first wrote `@app.get` for the endpoint that saves a set, then changed it to `@app.post` after a hint. The 405 a wrong method gives was explained, not predicted.
 
 ## spread-operator
 
@@ -742,8 +742,8 @@
 - status: practicing
 - depends-on: tables-and-schemas
 - introduced: 2026-12-22
-- last-reviewed: 2026-12-22
-- evidence: First thought the plan was based on `lifting_sets`. After the split was explained, said that finishing a workout from the plan is what logs a row in `lifting_sets`. Suggested unprompted that the plan needs its own Postgres table. 2026-12-22 (evening): described the flow unprompted: open Upper 1, see the exercises, press done after one set, and that set gets added to the lifting table. Used that to reason about what the plan table must hold.
+- last-reviewed: 2026-12-29
+- evidence: First thought the plan was based on `lifting_sets`. After the split was explained, said that finishing a workout from the plan is what logs a row in `lifting_sets`. Suggested unprompted that the plan needs its own Postgres table. 2026-12-22 (evening): described the flow unprompted: open Upper 1, see the exercises, press done after one set, and that set gets added to the lifting table. Used that to reason about what the plan table must hold. 2026-12-29: from memory after a week: getting 6 reps on one set does not change the reps shown in the plan; changing the plan is a separate, manual edit.
 
 ## foreign-keys
 
@@ -766,8 +766,8 @@
 - status: practicing
 - depends-on: fastapi-basics, json, input-validation
 - introduced: 2026-12-23
-- last-reviewed: 2026-12-23
-- evidence: Chose exercise, weight, sets and reps as fields and left out `id`; was unsure about `plan_id` (explained). Wrote `NewExercise` with correct types. Asked what `(BaseModel)` does, then restated it: `NewExercise` inherits the code that reads the notes and fills in the fields.
+- last-reviewed: 2026-12-29
+- evidence: Chose exercise, weight, sets and reps as fields and left out `id`; was unsure about `plan_id` (explained). Wrote `NewExercise` with correct types. Asked what `(BaseModel)` does, then restated it: `NewExercise` inherits the code that reads the notes and fills in the fields. 2026-12-29: wrote `NewSet` with three correct fields and types, without an example.
 
 ## path-parameters
 
@@ -792,3 +792,27 @@
 - introduced: 2026-12-28
 - last-reviewed: 2026-12-28
 - evidence: Asked how to know to start with the backend, and how to choose a file for new code. Summed it up as: anything about planning workouts goes in `WorkoutPlan.tsx`, and the rest depends. No check yet.
+
+## sql-current-date
+
+- status: practicing
+- depends-on: sql-insert
+- introduced: 2026-12-29
+- last-reviewed: 2026-12-29
+- evidence: Said the page doesn't need to send the date because it can be worked out when the set is saved, without knowing the syntax. Used `CURRENT_DATE` correctly after an example on `runs`.
+
+## duplicate-submissions
+
+- status: practicing
+- depends-on: post-requests
+- introduced: 2026-12-29
+- last-reviewed: 2026-12-29
+- evidence: Answered that tapping log twice saves the set twice, and that the backend can't tell the second one was a mistake.
+
+## client-side-routing
+
+- status: seed
+- depends-on: react-state
+- introduced: —
+- last-reviewed: —
+- evidence: — (2026-12-29: asked why the back button won't move between screens, and suggested remembering the previous URL in a variable. Comes due in section 8 if they choose to add a router.)

@@ -29,6 +29,11 @@ class NewExercise(BaseModel):
     sets: int
     reps: int 
 
+class NewSet(BaseModel):
+    exercise: str 
+    weight_lbs: float
+    reps: int
+
 @app.get("/")
 def read_root():
     return {"message": "hello everyone!"}
@@ -77,3 +82,12 @@ def list_plans():
             "SELECT * FROM plans ORDER BY id"
         ).fetchall() 
     return rows
+
+@app.post("/lifting_sets") 
+def add_set(new_set: NewSet):
+    with psycopg.connect(DATABASE_URL, row_factory=dict_row) as conn:
+        row = conn.execute(
+            "INSERT INTO lifting_sets (date, exercise, weight_lbs, reps) VALUES (CURRENT_DATE, %s, %s, %s) RETURNING *",
+            (new_set.exercise, new_set.weight_lbs, new_set.reps) 
+        ).fetchone()
+    return row
