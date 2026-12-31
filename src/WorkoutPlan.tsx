@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-type Exercise = {
+export type Exercise = {
   id: number
   exercise: string
   sets: number
@@ -8,7 +8,7 @@ type Exercise = {
   reps: number
 }
 
-type Plan = {
+export type Plan = {
   id: number 
   workout_name: string
 }

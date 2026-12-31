@@ -138,15 +138,21 @@ _Added 2026-12-22, the learner's own feature idea. Plans are made by the user, n
 
     _Done 2026-12-29: a `screen` state in `App.tsx`, no router. The workout screen is `src/LogWorkout.tsx`, only a heading for now. Leaving a screen resets its state, so the picked plan goes back to Upper 1._
 
-  - [ ] Part 3: log a set from the "do workout" screen, with weight and reps filled in from the plan
+  - [x] Part 3: log a set from the "do workout" screen, with weight and reps filled in from the plan
 
-    _**Pick up here.**_
+    _Done 2026-12-30: pick a plan, edit the filled-in weight and reps, and Log saves the set. `saving` locks the button during the request, and `finally` unlocks it. A weight of 0 is allowed (pull-ups); an empty weight box is not. Not tried in the browser yet: a 0 lb pull-ups set, and the error for an empty box._
 
-    _Turn the button off while a set is saving, so a double tap doesn't save it twice._
+    _To decide: the boxes empty after each save, so the weight has to be retyped for every set. Also, every plan weight is 0 for now, so the box starts at 0 and tapping Log without changing it saves a 0 lb set._
 
   - [ ] Part 4: show the sets logged today
 
+    _**Pick up here (paused 2026-12-30, nearly done).** Built by the learner alone: `GET /lifting_sets` returns only today's sets, and `ProgressPage` in `src/LogWorkout.tsx` lists them on its own screen ("check logged"). It loads fresh each time it opens._
+
+    _Fixes left: (1) add `id: number` to the `Exercises` type; (2) add `key={info.id}` to the `<li>` in `ProgressPage`; (3) add `ORDER BY id` to the `GET /lifting_sets` query; (4) delete `console.log("i got here")`. Then try it in the browser and commit (Part 3 may still be uncommitted too)._
+
   - [ ] Part 5: undo a set logged by mistake
+
+    _The learner's idea of it: a button on each logged set that calls delete. Question still open: if Undo on set 8 called the existing `DELETE /plan_exercises/8`, what would get deleted? Test rows in `lifting_sets`: 7 (Incline Dumbbell Press, 0 lbs) and 8 (bench, 5 lbs) show on the page only on 2026-12-30; "lebron james" is from the 29th, so it won't show in the list._
 
 - [ ] Make a new named plan from the page
 

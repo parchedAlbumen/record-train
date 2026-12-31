@@ -34,10 +34,12 @@ class NewSet(BaseModel):
     weight_lbs: float
     reps: int
 
+# root
 @app.get("/")
 def read_root():
     return {"message": "hello everyone!"}
 
+# for running
 @app.get("/runs")
 def list_runs(min_km: float = 0):
     # min_km comes from the URL, e.g. /runs?min_km=5 — no ?min_km means 0 (every run)
@@ -49,6 +51,8 @@ def list_runs(min_km: float = 0):
             (min_km,)
         ).fetchall()
     return rows
+
+# for working out stuff
 
 @app.get("/plan_exercises")
 def list_exercises(plan_id: int):
@@ -91,3 +95,11 @@ def add_set(new_set: NewSet):
             (new_set.exercise, new_set.weight_lbs, new_set.reps) 
         ).fetchone()
     return row
+
+@app.get("/lifting_sets") 
+def get_set():
+    with psycopg.connect(DATABASE_URL, row_factory=dict_row) as conn:
+        rows = conn.execute(
+            "SELECT * FROM lifting_sets WHERE date = CURRENT_DATE"
+        ).fetchall()
+    return rows

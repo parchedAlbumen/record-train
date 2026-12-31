@@ -109,8 +109,8 @@
 - status: practicing
 - depends-on: vite
 - introduced: 2026-08-27
-- last-reviewed: 2026-12-29
-- evidence: Had `App` explained as a function that returns markup; no independent demonstration yet. 2026-12-22: added `<WorkoutPlan />` to `App.tsx` themselves and asked whether any function can be used as a tag (taught: only ones that return something to show). 2026-12-23: asked whether functions can live outside `WorkoutPlan`, and how to use one from another file. Worked out that a capital letter plus returning JSX makes a component. Props were explained but not used yet. 2026-12-29: wrote `LogWorkout.tsx` and connected it in `App.tsx` with only a pointer to two existing lines. Asked when to use `<X />` and when `<X>...</X>` (explained).
+- last-reviewed: 2026-12-30
+- evidence: Had `App` explained as a function that returns markup; no independent demonstration yet. 2026-12-22: added `<WorkoutPlan />` to `App.tsx` themselves and asked whether any function can be used as a tag (taught: only ones that return something to show). 2026-12-23: asked whether functions can live outside `WorkoutPlan`, and how to use one from another file. Worked out that a capital letter plus returning JSX makes a component. Props were explained but not used yet. 2026-12-29: wrote `LogWorkout.tsx` and connected it in `App.tsx` with only a pointer to two existing lines. Asked when to use `<X />` and when `<X>...</X>` (explained). 2026-12-30: chose to put today's sets in a separate component, `ProgressPage`, on its own screen, and built it alone.
 
 ## jsx
 
@@ -221,8 +221,8 @@
 - status: practicing
 - depends-on: fetch
 - introduced: 2026-09-01
-- last-reviewed: 2026-09-01
-- evidence: Added `CORSMiddleware` with `allow_origins`; after a wrong first guess (bare port number, then a URL with a trailing slash), reasoned through string-equality themselves and landed on the exact origin string with no path; correctly predicted the `access-control-allow-origin` response header would appear, confirmed via curl.
+- last-reviewed: 2026-12-30
+- evidence: Added `CORSMiddleware` with `allow_origins`; after a wrong first guess (bare port number, then a URL with a trailing slash), reasoned through string-equality themselves and landed on the exact origin string with no path; correctly predicted the `access-control-allow-origin` response header would appear, confirmed via curl. 2026-12-30: review after almost four months: said the page won't connect because the backend has to allow other ports. Did not say what happens in `/docs`; explained that it still works because it is the same origin.
 
 ## react-state
 
@@ -237,8 +237,8 @@
 - status: practicing
 - depends-on: react-state
 - introduced: 2026-09-02
-- last-reviewed: 2026-12-28
-- evidence: Predicted correctly that omitting the dependency array makes the effect run on every render, and reasoned it would loop given a `setRuns` inside; predicted the effect runs once on load and not when the count button is clicked; explained that `useEffect` sits above `return` because JSX is markup and hooks belong in the component's setup. 2026-09-04: after exploring why the fetch helper can't be passed to `useEffect` directly as an `async` function, correctly restated in own words that `useEffect`'s return slot must be `undefined` or a plain cleanup function, and that `async` functions always return a `Promise` instead, which is the actual source of the restriction (not a general ban on async arrow functions). Also reasoned correctly that moving the helper outside the component entirely would break its access to `setRuns` via closure (asked but not yet confirmed by them running it). 2026-12-21: recalled that `[]` means the effect runs once at page start, but said that was all they remembered and did not know what else to use it for. After the "reach something outside React" explanation, put `[longOnly]` in the brackets correctly and explained that flipping `longOnly` sets the effect off because it is the watched value. 2026-12-22: asked how `loadRuns` can be created and called inside the effect, and whether the outer function could be async. After several explanations, restated it: a function you define has to be called, while commands written directly inside just run. Said the try/catch part is easy but the useEffect syntax is hard to read. 2026-12-23: wrote `loadWorkouts` in `WorkoutPlan.tsx` with `loadRuns` as the model, no mistakes. Said the type of the parameter is why a whole function goes inside `useEffect`. 2026-12-28: asked why `loadPlans` needs `useEffect` instead of being a normal async function (taught: what triggers it?). Wrote the second effect with `loadWorkouts` as the model; forgot to call the function, then wrote `loadPlans` without `()`, then fixed it. Predicted without being told that clicking Upper 2 would not reload the exercises because of the `[]`, and that `selectedPlanId` had to go there. Asked whether picking the already-picked plan runs the effect, reasoning that nothing changed; confirmed in the browser.
+- last-reviewed: 2026-12-30
+- evidence: Predicted correctly that omitting the dependency array makes the effect run on every render, and reasoned it would loop given a `setRuns` inside; predicted the effect runs once on load and not when the count button is clicked; explained that `useEffect` sits above `return` because JSX is markup and hooks belong in the component's setup. 2026-09-04: after exploring why the fetch helper can't be passed to `useEffect` directly as an `async` function, correctly restated in own words that `useEffect`'s return slot must be `undefined` or a plain cleanup function, and that `async` functions always return a `Promise` instead, which is the actual source of the restriction (not a general ban on async arrow functions). Also reasoned correctly that moving the helper outside the component entirely would break its access to `setRuns` via closure (asked but not yet confirmed by them running it). 2026-12-21: recalled that `[]` means the effect runs once at page start, but said that was all they remembered and did not know what else to use it for. After the "reach something outside React" explanation, put `[longOnly]` in the brackets correctly and explained that flipping `longOnly` sets the effect off because it is the watched value. 2026-12-22: asked how `loadRuns` can be created and called inside the effect, and whether the outer function could be async. After several explanations, restated it: a function you define has to be called, while commands written directly inside just run. Said the try/catch part is easy but the useEffect syntax is hard to read. 2026-12-23: wrote `loadWorkouts` in `WorkoutPlan.tsx` with `loadRuns` as the model, no mistakes. Said the type of the parameter is why a whole function goes inside `useEffect`. 2026-12-28: asked why `loadPlans` needs `useEffect` instead of being a normal async function (taught: what triggers it?). Wrote the second effect with `loadWorkouts` as the model; forgot to call the function, then wrote `loadPlans` without `()`, then fixed it. Predicted without being told that clicking Upper 2 would not reload the exercises because of the `[]`, and that `selectedPlanId` had to go there. Asked whether picking the already-picked plan runs the effect, reasoning that nothing changed; confirmed in the browser. 2026-12-30: wrote the load for `ProgressPage` alone, with an empty dependency list and error handling.
 
 ## callbacks
 
@@ -261,16 +261,16 @@
 - status: practicing
 - depends-on: jsx, react-state
 - introduced: 2026-09-04
-- last-reviewed: 2026-12-28
-- evidence: Given the `.map()` + `key` skeleton, correctly filled in the `<li>` content using `run.date`/`run.distance_km`/`run.duration_min`; reasoned through why each field needs the `run.` prefix and why quoted separator text outside braces would render literally. 2026-12-22: on review after 3 months, compared `.map` to a for loop and said `run` is just a name for each item; thought it grabs each `<li>` (corrected: it makes them). Asked for a direct explanation, not an analogy. Then wrote the `.map` for exercises correctly, with a `key`. Later asked whether `.map` could add an item, and why ids need to be unique. 2026-12-28: asked whether the buttons need to be in a list, and whether `.map` adds the `<ul>` (it does not). Then wrote `plans.map` with a `<button>` and `key` correctly.
+- last-reviewed: 2026-12-30
+- evidence: Given the `.map()` + `key` skeleton, correctly filled in the `<li>` content using `run.date`/`run.distance_km`/`run.duration_min`; reasoned through why each field needs the `run.` prefix and why quoted separator text outside braces would render literally. 2026-12-22: on review after 3 months, compared `.map` to a for loop and said `run` is just a name for each item; thought it grabs each `<li>` (corrected: it makes them). Asked for a direct explanation, not an analogy. Then wrote the `.map` for exercises correctly, with a `key`. Later asked whether `.map` could add an item, and why ids need to be unique. 2026-12-28: asked whether the buttons need to be in a list, and whether `.map` adds the `<ul>` (it does not). Then wrote `plans.map` with a `<button>` and `key` correctly. 2026-12-30: said that `map` is like a for-each loop that returns everything it collected, so two plans give two buttons. 2026-12-30: wrote the list in `ProgressPage` alone, but left out the `key`. Check what `key` is for.
 
 ## loading-and-error-states
 
 - status: practicing
 - depends-on: react-state, fetch
 - introduced: 2026-09-04
-- last-reviewed: 2026-12-28
-- evidence: Correctly predicted that a failed fetch with no error handling would fail silently (empty list, no visible sign anything broke). After the fix, correctly predicted the error message would appear when the backend was down, and that runs would reappear once it was restarted; both confirmed live in the browser. 2026-12-22: with the bug pointed out, said the old message is still in `error` after a successful load; placed `setError(null)` after the awaits themselves and confirmed in the browser that the message clears. 2026-12-28: asked twice why `loadPlans` should not call `setError(null)` when both loads share one `error` (explained with a timeline, not checked).
+- last-reviewed: 2026-12-30
+- evidence: Correctly predicted that a failed fetch with no error handling would fail silently (empty list, no visible sign anything broke). After the fix, correctly predicted the error message would appear when the backend was down, and that runs would reappear once it was restarted; both confirmed live in the browser. 2026-12-22: with the bug pointed out, said the old message is still in `error` after a successful load; placed `setError(null)` after the awaits themselves and confirmed in the browser that the message clears. 2026-12-28: asked twice why `loadPlans` should not call `setError(null)` when both loads share one `error` (explained with a timeline, not checked). 2026-12-30: predicted that the page shows "failed to load plans" with the backend off. Thought `response.ok` would be false; explained that `fetch` itself throws when there is no response.
 
 ## try-catch
 
@@ -279,6 +279,14 @@
 - introduced: 2026-09-04
 - last-reviewed: 2026-12-28
 - evidence: Recognized `try`/`catch` from prior exposure in other languages. Reasoned unprompted that `try`/`catch` (catching the error) and state (getting it into the UI) are two separate jobs — catching alone doesn't paint anything on screen. 2026-12-28: said that try/catch makes sense when fetching, because errors can be unexpected.
+
+## finally-block
+
+- status: practicing
+- depends-on: try-catch
+- introduced: 2026-12-30
+- last-reviewed: 2026-12-30
+- evidence: Put `setSaving(false)` in a `finally` correctly after seeing a songs example. Said unprompted that `setSaving(true)` works just before the `try` too, because the code goes into the `try` anyway and then gets set back to false.
 
 ## short-circuit-conditional-rendering
 
@@ -349,8 +357,8 @@
 - status: practicing
 - depends-on: sql-select
 - introduced: 2026-12-17
-- last-reviewed: 2026-12-18
-- evidence: Asked how to "grab one specifically"; after `WHERE id = 6` was shown, wrote their own query for runs over 5 km and correctly predicted 0 rows by reading the data first (all rows were ≤ 5). Untested: the `>` vs `>=` boundary. 2026-12-18: boundary now tested — asked whether an exact 5.0 km run passes `> %s`, said no, "strictly greater than 5", and changed it to `>=`. Predicted `/runs?min_km=5` = "anything ≥ 5", then counted 6 of 7 in the browser.
+- last-reviewed: 2026-12-30
+- evidence: Asked how to "grab one specifically"; after `WHERE id = 6` was shown, wrote their own query for runs over 5 km and correctly predicted 0 rows by reading the data first (all rows were ≤ 5). Untested: the `>` vs `>=` boundary. 2026-12-18: boundary now tested — asked whether an exact 5.0 km run passes `> %s`, said no, "strictly greater than 5", and changed it to `>=`. Predicted `/runs?min_km=5` = "anything ≥ 5", then counted 6 of 7 in the browser. 2026-12-30: wrote `WHERE date = CURRENT_DATE` alone for the new `GET /lifting_sets` route, 12 days after the last review.
 
 ## sql-vs-postgres
 
@@ -398,8 +406,8 @@
 - status: practicing
 - depends-on: endpoints-and-routes, fastapi-basics
 - introduced: 2026-12-18
-- last-reviewed: 2026-12-28
-- evidence: 2026-12-18: was confused what `?min_km=5` was and lumped it in with "database stuff"; after the URL → FastAPI → Postgres three-hop picture, restated in own words: stuff after `?` is extra information, `&` adds more parameters. Asked how anyone knows the name `min_km` (taught: the backend picks it via the function argument name; `/docs` publishes it). Noticed unprompted that plain `/runs` still returned everything and asked why; then explained the default themselves: "we set min_km as 0, and if given extra information we change the val" — correct. 2026-12-21: recalled the idea of `?min_km` but not the term. Reasoned that `?minimum_run` would not work because the function parameter is named `min_km`. 2026-12-22 (evening): asked how to make sure a `plan_id` is always given. After a parallel example, said it should be `plan_id: int` rather than `plan_id: int = 1`, and wrote it that way. 2026-12-28: confused for a while about `?` versus `{}` in the path. Restated: `{}` for one specific thing, `?` for a list with restrictions. First guessed the URL would use the column name (`?id=22`); after tracing `min_km` and `distance_km`, said the URL shows the parameter's name.
+- last-reviewed: 2026-12-30
+- evidence: 2026-12-18: was confused what `?min_km=5` was and lumped it in with "database stuff"; after the URL → FastAPI → Postgres three-hop picture, restated in own words: stuff after `?` is extra information, `&` adds more parameters. Asked how anyone knows the name `min_km` (taught: the backend picks it via the function argument name; `/docs` publishes it). Noticed unprompted that plain `/runs` still returned everything and asked why; then explained the default themselves: "we set min_km as 0, and if given extra information we change the val" — correct. 2026-12-21: recalled the idea of `?min_km` but not the term. Reasoned that `?minimum_run` would not work because the function parameter is named `min_km`. 2026-12-22 (evening): asked how to make sure a `plan_id` is always given. After a parallel example, said it should be `plan_id: int` rather than `plan_id: int = 1`, and wrote it that way. 2026-12-28: confused for a while about `?` versus `{}` in the path. Restated: `{}` for one specific thing, `?` for a list with restrictions. First guessed the URL would use the column name (`?id=22`); after tracing `min_km` and `distance_km`, said the URL shows the parameter's name. 2026-12-30: first wrote the URL as `/plan_exercises/${selectedPlanId}` (a 405), then fixed it to `?plan_id=`. Said in their own words that `?` is for filtering and `{}` is for picking one specific thing.
 
 ## python-with-statement
 
@@ -502,24 +510,24 @@
 - status: practicing
 - depends-on: react-state
 - introduced: 2026-12-22
-- last-reviewed: 2026-12-23
-- evidence: — 2026-12-22: connected the first text box (`value` + `onChange`) correctly. Reasoned that a box with `value="hello"` always goes back to hello. The other three boxes were written for them and then walked through. Wrote `addExercise` with hints: first pushed the whole array as one item, then fixed it. Adding squat works in the browser. 2026-12-23: wrote the lines that clear the boxes, and explained that the boxes show state through `<input>` and `onChange`, so they need a reset after adding.
+- last-reviewed: 2026-12-30
+- evidence: — 2026-12-22: connected the first text box (`value` + `onChange`) correctly. Reasoned that a box with `value="hello"` always goes back to hello. The other three boxes were written for them and then walked through. Wrote `addExercise` with hints: first pushed the whole array as one item, then fixed it. Adding squat works in the browser. 2026-12-23: wrote the lines that clear the boxes, and explained that the boxes show state through `<input>` and `onChange`, so they need a reset after adding. 2026-12-30: thought at first that typing also changes `info.weight_lbs`, then that the state changes when the button is pressed. Worked out that it is because the box uses `onChange`, not `onClick`.
 
 ## post-requests
 
 - status: practicing
 - depends-on: fetch, endpoints-and-routes
 - introduced: 2026-12-23
-- last-reviewed: 2026-12-29
-- evidence: Tested their POST endpoint from `/docs` and said a refresh would not show Dips yet, because nothing had been sent to the database. Later added the `INSERT` and saw Dips on the page after a refresh. Wrote the page side (`method`, `headers`, `body`) from a songs example. Said the body is the new exercise, and the headers tell the backend how to handle it. 2026-12-28: from memory after five days: Add sends the info in the body to the backend, which saves it to the database. Tested the form: the new exercise was still there after a refresh. 2026-12-29: wrote `POST /lifting_sets` using their own `add_exercise` as a guide, and tested it from `/docs`; the row was in the table.
+- last-reviewed: 2026-12-30
+- evidence: Tested their POST endpoint from `/docs` and said a refresh would not show Dips yet, because nothing had been sent to the database. Later added the `INSERT` and saw Dips on the page after a refresh. Wrote the page side (`method`, `headers`, `body`) from a songs example. Said the body is the new exercise, and the headers tell the backend how to handle it. 2026-12-28: from memory after five days: Add sends the info in the body to the backend, which saves it to the database. Tested the form: the new exercise was still there after a refresh. 2026-12-29: wrote `POST /lifting_sets` using their own `add_exercise` as a guide, and tested it from `/docs`; the row was in the table. 2026-12-30: wrote the POST for a set with the right URL, method and fields. First sent `info.weight_lbs` and `info.reps`, then switched to the state variables after an explanation. Saved a real set from the page.
 
 ## input-validation
 
-- status: introduced
+- status: practicing
 - depends-on: post-requests
 - introduced: 2026-12-21
-- last-reviewed: 2026-12-23
-- evidence: — 2026-12-21: connected `min_km: float` to rejecting a value that is not a number, and said starting from that would have made the `%s` explanation easier. 2026-12-23: compared Pydantic's `BaseModel` to unmarshalling in Go. A wrong type or missing field gives a 422 before the function runs (explained).
+- last-reviewed: 2026-12-30
+- evidence: — 2026-12-21: connected `min_km: float` to rejecting a value that is not a number, and said starting from that would have made the `%s` explanation easier. 2026-12-23: compared Pydantic's `BaseModel` to unmarshalling in Go. A wrong type or missing field gives a 422 before the function runs (explained). 2026-12-30: suggested unprompted to check the values before logging, and brought up negative values. First put the check in the component body, then moved it into `logSet` after an explanation. Later the same day: allowed a weight of 0 by changing `<=` to `<`, and said an empty box converts to 0. Thought that change was enough and asked why another check was needed; added the `weight === ''` condition after a trace of the empty box (the condition was given).
 
 ## computing-derived-values
 
@@ -702,8 +710,8 @@
 - status: practicing
 - depends-on: primary-keys, tables-and-schemas
 - introduced: 2026-12-22
-- last-reviewed: 2026-12-22
-- evidence: Suggested two tables unprompted: one for the list of plans, one for the exercises in each. First version linked them by repeating the plan's name. After being shown that a rename breaks that, said they didn't know, then reasoned that the plan's unique id should identify which plan an exercise belongs to. Asked how `plan_id` got connected and restated it: the plan is added first, then the exercises.
+- last-reviewed: 2026-12-30
+- evidence: Suggested two tables unprompted: one for the list of plans, one for the exercises in each. First version linked them by repeating the plan's name. After being shown that a rename breaks that, said they didn't know, then reasoned that the plan's unique id should identify which plan an exercise belongs to. Asked how `plan_id` got connected and restated it: the plan is added first, then the exercises. 2026-12-30: asked to have their own table columns explained again before fixing the URL (`id` and `plan_id`). Check again.
 
 ## http-methods
 
@@ -790,24 +798,24 @@
 - status: introduced
 - depends-on: react-components
 - introduced: 2026-12-28
-- last-reviewed: 2026-12-28
-- evidence: Asked how to know to start with the backend, and how to choose a file for new code. Summed it up as: anything about planning workouts goes in `WorkoutPlan.tsx`, and the rest depends. No check yet.
+- last-reviewed: 2026-12-30
+- evidence: Asked how to know to start with the backend, and how to choose a file for new code. Summed it up as: anything about planning workouts goes in `WorkoutPlan.tsx`, and the rest depends. No check yet. 2026-12-30: asked how to know that the check belongs in `logSet`. Said the question "when should this run?" made sense. No check yet.
 
 ## sql-current-date
 
 - status: practicing
 - depends-on: sql-insert
 - introduced: 2026-12-29
-- last-reviewed: 2026-12-29
-- evidence: Said the page doesn't need to send the date because it can be worked out when the set is saved, without knowing the syntax. Used `CURRENT_DATE` correctly after an example on `runs`.
+- last-reviewed: 2026-12-30
+- evidence: Said the page doesn't need to send the date because it can be worked out when the set is saved, without knowing the syntax. Used `CURRENT_DATE` correctly after an example on `runs`. 2026-12-30: used `CURRENT_DATE` alone in a `WHERE`, to get only today's sets.
 
 ## duplicate-submissions
 
 - status: practicing
 - depends-on: post-requests
 - introduced: 2026-12-29
-- last-reviewed: 2026-12-29
-- evidence: Answered that tapping log twice saves the set twice, and that the backend can't tell the second one was a mistake.
+- last-reviewed: 2026-12-30
+- evidence: Answered that tapping log twice saves the set twice, and that the backend can't tell the second one was a mistake. 2026-12-30: predicted that a second tap saves again, with 0 and 0 because the boxes were just emptied. Added the lock with `setSaving` and reported that a set was posted only once (one new row in the table). At first had no clue when the button could be tapped again; after a trace of `saving`, explained that turning it on above the check would lock the button forever, because an invalid input returns early.
 
 ## client-side-routing
 
@@ -846,5 +854,37 @@
 - status: introduced
 - depends-on: react-components
 - introduced: 2026-12-29
-- last-reviewed: 2026-12-29
-- evidence: Exported and imported `LogWorkout` correctly, then asked what `export default` does (explained). No check yet.
+- last-reviewed: 2026-12-30
+- evidence: Exported and imported `LogWorkout` correctly, then asked what `export default` does (explained). No check yet. 2026-12-30: asked what `export` does, then summed it up as letting other files use it.
+
+## props
+
+- status: practicing
+- depends-on: react-components, typescript-basics
+- introduced: 2026-12-30
+- last-reviewed: 2026-12-30
+- evidence: Took many questions. Worked out that the tag makes a struct and that the struct is what the function accepts. Asked why the type cannot be just `Exercise`, and what connects the three names. First left `info=` out of the tag, then added it after a hint. Check again.
+
+## destructuring
+
+- status: introduced
+- depends-on: props
+- introduced: 2026-12-30
+- last-reviewed: 2026-12-30
+- evidence: Said that `{ info }` unpacks the object so `info.id` can be used directly, then lost the point of it. Asked for the word for it. Wrote a code comment that describes it correctly. Check again.
+
+## state-per-list-item
+
+- status: practicing
+- depends-on: props, react-state, list-rendering
+- introduced: 2026-12-30
+- last-reviewed: 2026-12-30
+- evidence: Predicted that with one shared `weight` state the other nine boxes change too. Asked whether the state could be set inside the `.map` instead (explained why not). Concluded that several exercises that are each edited on their own need their own component.
+
+## rules-of-hooks
+
+- status: introduced
+- depends-on: react-state
+- introduced: 2026-12-30
+- last-reviewed: 2026-12-30
+- evidence: Told that `useState` cannot be called inside a `.map`. No check yet.
